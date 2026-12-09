@@ -1,0 +1,74 @@
+# PlexShield
+
+**Check before you sign.** A free, open-source safety checker for Solana tokens, wallets and links.
+Built by [AfriPlex Lab](https://afriplexlab.xyz).
+
+Paste a token address, wallet address or link and get **Safe**, **Risky**, **Danger** or **Unverified**, with plain-language reasons.
+
+## What it checks (v0.1)
+
+| Input | Checks |
+|---|---|
+| Token | mint authority, freeze authority, Token-2022 risks (permanent delegate, transfer hook, transfer fee, frozen default), holder concentration, token age |
+| Wallet / program | age, activity, balance, program-vs-wallet, blocklist |
+| Link | official-domain list, lookalike and decoy domains, punycode, scam wording, risky endings, HTTP, IP links, blocklist |
+
+PlexShield gives **risk signals, not guarantees**. Unknown sites show as *Unverified*, never *Safe*.
+
+## Run on Termux
+
+```bash
+pkg update && pkg install -y nodejs git unzip
+unzip plexshield.zip && cd plexshield
+npm test          # offline tests
+npm start         # open http://127.0.0.1:3000 in your phone browser
+```
+
+No `npm install` needed. There are zero dependencies.
+
+Optional: the free public Solana RPC is rate limited. For real traffic, get a free key from Helius and run:
+
+```bash
+SOLANA_RPC_URL="https://mainnet.helius-rpc.com/?api-key=YOUR_KEY" npm start
+```
+
+## API
+
+```
+GET /api/check?q=<token | wallet | link>
+```
+
+Returns JSON: `verdict`, `summary`, `findings[]`, `type`, `meta`.
+
+## Push to GitHub (from Termux)
+
+```bash
+pkg install -y gh
+gh auth login                 # choose GitHub.com > HTTPS > login with browser/token
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+sh scripts/push.sh plexshield # creates the repo (public) and pushes
+```
+
+## Deploy (free) on Vercel
+
+1. Go to vercel.com, sign in with GitHub, tap **Add New > Project**, and import `plexshield`.
+2. Leave all settings as they are. Add `SOLANA_RPC_URL` under Environment Variables if you have one.
+3. Tap **Deploy**. Every `git push` redeploys automatically.
+4. Add your domain (for example `shield.afriplexlab.xyz`) under Project > Settings > Domains.
+
+## Roadmap
+
+- [ ] Transaction check before signing (simulate and explain what a transaction will do)
+- [ ] Mobile Wallet Adapter integration for Solana Seeker / dApp Store
+- [ ] Community-verified blocklist (`data/blocklist.json`) with pull requests
+- [ ] Token metadata and liquidity checks
+- [ ] Public API keys and usage dashboard
+
+## Contribute
+
+Add verified scam wallets or domains to `data/blocklist.json` and open a pull request. Only submit entries you can prove.
+
+## License
+
+MIT

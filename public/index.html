@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PlexShield: Check before you sign</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Free, open-source safety checker for Solana tokens, wallets and links. By AfriPlex Lab.">
+<meta name="theme-color" content="#0E1B2B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l11 4v9c0 7-5 12-11 15C10 27 5 22 5 15V6z' fill='%232B46E8'/%3E%3Cpath d='M11 16l4 4 7-8' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0E1B2B;
+    --muted: #4B5B6B;
+    --paper: #E9EEF1;
+    --panel: #FFFFFF;
+    --line: #C5D0D8;
+    --cobalt: #2B46E8;
+    --safe: #11795A;
+    --risky: #A86B00;
+    --danger: #BF3228;
+    --unknown: #52606E;
+    --display: 'Familjen Grotesk', 'Segoe UI', system-ui, sans-serif;
+    --body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #EAF0F5;
+      --muted: #9DB0C1;
+      --paper: #0B1521;
+      --panel: #132233;
+      --line: #28405A;
+      --cobalt: #7C8DFF;
+      --safe: #3CCB9A;
+      --risky: #F0B03A;
+      --danger: #FF6B5E;
+      --unknown: #9DB0C1;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 16px/1.5 var(--body);
+    padding: env(safe-area-inset-top, 0) 0 env(safe-area-inset-bottom, 0);
+  }
+  main { max-width: 640px; margin: 0 auto; padding: 28px 18px 48px; }
+  .brand { display: flex; align-items: center; gap: 10px; font: 700 20px/1 var(--display); letter-spacing: -0.01em; }
+  .brand svg { width: 26px; height: 26px; }
+  h1 {
+    font: 700 clamp(38px, 11vw, 60px)/1.02 var(--display);
+    letter-spacing: -0.03em;
+    margin: 36px 0 12px;
+    max-width: 11ch;
+  }
+  .lede { color: var(--muted); margin: 0 0 24px; max-width: 46ch; }
+
+  .field {
+    display: flex; gap: 8px;
+    background: var(--panel);
+    border: 2px solid var(--ink);
+    border-radius: 14px;
+    padding: 8px;
+  }
+  .field:focus-within { outline: 3px solid var(--cobalt); outline-offset: 2px; }
+  .field input {
+    flex: 1; min-width: 0; border: 0; background: transparent; color: var(--ink);
+    font: 16px var(--body); padding: 10px 8px; outline: none;
+  }
+  button {
+    font: 700 15px var(--body); border: 0; border-radius: 10px; cursor: pointer;
+    padding: 10px 16px; min-height: 44px;
+  }
+  button:focus-visible, .chip:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 2px; }
+  #go { background: var(--cobalt); color: #fff; }
+  @media (prefers-color-scheme: dark) { #go { color: #0B1521; } }
+  #go:disabled { opacity: .6; cursor: progress; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; align-items: center; }
+  .row small { color: var(--muted); }
+  .chip {
+    background: transparent; color: var(--ink); border: 1.5px solid var(--line);
+    padding: 6px 12px; min-height: 36px; font-weight: 500; font-size: 14px; border-radius: 999px;
+  }
+
+  #result { margin-top: 28px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+  .head { display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  .what { min-width: 0; }
+  .what .kind { color: var(--muted); font-size: 14px; }
+  .what .addr { font: 500 13px ui-monospace, Menlo, Consolas, monospace; word-break: break-all; color: var(--muted); margin-top: 2px; }
+  .stamp {
+    font: 700 30px/1 var(--display); letter-spacing: -0.01em;
+    border: 4px solid currentColor; border-radius: 10px; padding: 8px 16px;
+    transform: rotate(-3deg); background: transparent;
+  }
+  .stamp.in { animation: press .35s cubic-bezier(.2, 1.3, .4, 1); }
+  @keyframes press { from { transform: rotate(-3deg) scale(1.5); opacity: 0; } to { transform: rotate(-3deg) scale(1); opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .stamp.in { animation: none; } }
+  .safe { color: var(--safe); } .risky { color: var(--risky); } .danger { color: var(--danger); } .unknown { color: var(--unknown); }
+  .summary { margin: 16px 0 4px; font-weight: 500; }
+
+  ul.findings { list-style: none; padding: 0; margin: 12px 0 0; }
+  ul.findings li { display: grid; grid-template-columns: 28px 1fr; gap: 10px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .mark { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font: 700 14px/1 var(--body); color: #fff; margin-top: 1px; }
+  @media (prefers-color-scheme: dark) { .mark { color: #0B1521; } }
+  .mark.ok { background: var(--safe); } .mark.warn { background: var(--risky); } .mark.bad { background: var(--danger); } .mark.info { background: var(--unknown); }
+  .t { font-weight: 700; }
+  .d { color: var(--muted); font-size: 14px; margin-top: 2px; }
+  .err { color: var(--danger); font-weight: 500; }
+  .note { color: var(--muted); font-size: 13px; margin-top: 16px; }
+  footer { margin-top: 40px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 16px; }
+  footer a { color: inherit; }
+  .sr { position: absolute; left: -9999px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l11 4v9c0 7-5 12-11 15C10 27 5 22 5 15V6z" fill="#2B46E8"/><path d="M11 16l4 4 7-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    PlexShield
+  </div>
+
+  <h1>Check before you sign.</h1>
+  <p class="lede">Paste a Solana token address, wallet address or link. PlexShield tells you if it looks safe, in plain words.</p>
+
+  <form id="form" class="field" autocomplete="off">
+    <label class="sr" for="q">Token address, wallet address or link</label>
+    <input id="q" name="q" type="text" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Paste address or link">
+    <button type="submit" id="go">Check</button>
+  </form>
+
+  <div class="row">
+    <button type="button" class="chip" id="paste">Paste from clipboard</button>
+    <small>Try:</small>
+    <button type="button" class="chip" data-ex="EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v">USDC</button>
+    <button type="button" class="chip" data-ex="https://phantom-airdrop-claim.top">Fake link</button>
+  </div>
+
+  <section id="result" aria-live="polite"></section>
+
+  <footer>
+    By <a href="https://afriplexlab.xyz">AfriPlex Lab</a>. Open source. PlexShield gives risk signals, not guarantees, and is not financial advice. Never share your seed phrase.
+  </footer>
+</main>
+
+<script>
+(function () {
+  var form = document.getElementById('form');
+  var input = document.getElementById('q');
+  var go = document.getElementById('go');
+  var out = document.getElementById('result');
+  var MARKS = { ok: '\u2713', warn: '!', bad: '\u2715', info: 'i' };
+  var MARK_LABEL = { ok: 'Good', warn: 'Warning', bad: 'Serious', info: 'Info' };
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  function render(r) {
+    out.textContent = '';
+    var card = el('div', 'card');
+
+    var head = el('div', 'head');
+    var what = el('div', 'what');
+    what.appendChild(el('div', 'kind', r.title));
+    what.appendChild(el('div', 'addr', r.input));
+    var stamp = el('div', 'stamp in ' + r.verdict.level, r.verdict.label);
+    head.appendChild(what);
+    head.appendChild(stamp);
+    card.appendChild(head);
+
+    card.appendChild(el('p', 'summary', r.summary));
+
+    var ul = el('ul', 'findings');
+    r.findings.forEach(function (x) {
+      var li = el('li');
+      var m = el('span', 'mark ' + x.level, MARKS[x.level] || 'i');
+      m.setAttribute('role', 'img');
+      m.setAttribute('aria-label', MARK_LABEL[x.level] || 'Info');
+      var body = el('div');
+      body.appendChild(el('div', 't', x.title));
+      body.appendChild(el('div', 'd', x.detail));
+      li.appendChild(m);
+      li.appendChild(body);
+      ul.appendChild(li);
+    });
+    card.appendChild(ul);
+    card.appendChild(el('p', 'note', 'Checked just now using public Solana data. Always double check big transactions.'));
+    out.appendChild(card);
+  }
+
+  function fail(msg) {
+    out.textContent = '';
+    out.appendChild(el('p', 'err', msg));
+  }
+
+  async function run(q) {
+    q = (q || '').trim();
+    if (!q) { fail('Paste a token address, wallet address or link first.'); return; }
+    go.disabled = true;
+    go.textContent = 'Checking';
+    out.textContent = '';
+    try {
+      var res = await fetch('/api/check?q=' + encodeURIComponent(q));
+      var data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Something went wrong.');
+      render(data);
+    } catch (e) {
+      fail(e.message || 'Could not check this. Try again.');
+    } finally {
+      go.disabled = false;
+      go.textContent = 'Check';
+    }
+  }
+
+  form.addEventListener('submit', function (e) { e.preventDefault(); run(input.value); });
+
+  document.getElementById('paste').addEventListener('click', async function () {
+    try {
+      var text = await navigator.clipboard.readText();
+      input.value = text.trim();
+      run(input.value);
+    } catch (e) {
+      fail('Clipboard blocked. Long-press the box and paste instead.');
+    }
+  });
+
+  document.querySelectorAll('[data-ex]').forEach(function (b) {
+    b.addEventListener('click', function () { input.value = b.getAttribute('data-ex'); run(input.value); });
+  });
+
+  // Support links like /?q=<address> so results can be shared
+  var preset = new URLSearchParams(location.search).get('q');
+  if (preset) { input.value = preset; run(preset); }
+})();
+</script>
+</body>
+</html>
