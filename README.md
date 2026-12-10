@@ -57,6 +57,13 @@ sh scripts/push.sh plexshield # creates the repo (public) and pushes
 3. Tap **Deploy**. Every `git push` redeploys automatically.
 4. Add your domain (for example `shield.afriplexlab.xyz`) under Project > Settings > Domains.
 
+## What is new in v0.2
+
+- New mobile-first interface: risk score ring, red flags first, expandable reasons
+- Scan animation, recent checks, share result, open in Solscan
+- Light and dark theme toggle
+- Installable app (PWA) with offline shell
+
 ## Roadmap
 
 - [ ] Transaction check before signing (simulate and explain what a transaction will do)
