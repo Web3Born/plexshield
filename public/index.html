@@ -107,7 +107,7 @@ section.block h2{font:700 22px var(--display);letter-spacing:-.02em;margin:0 0 1
 .hist .chip{display:inline-flex;align-items:center;gap:8px;background:var(--surface)}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--lvl)}
 .link{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:14px;padding:8px 4px;min-height:40px}
-.steps{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.steps{display:grid;gap:10px;grid-template-columns:repeat(3,1fr)}@media(max-width:560px){.steps{grid-template-columns:1fr}}
 .step{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:16px}
 .step b{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--ink);color:var(--bg);font:700 15px var(--display);margin-bottom:10px}
 .step p{margin:0;color:var(--muted);font-size:14.5px}.step h3{margin:0 0 4px;font:700 17px var(--display)}
