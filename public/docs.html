@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PlexShield API docs</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Free PlexShield API: check Solana tokens, wallets, links and transactions before you sign.">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#EAF0F3;--ink:#0E1B2B;--muted:#4A5B6C;--line:#C9D4DC;--surface:#fff;--brand:#2B46E8;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#09121D;--ink:#EAF0F5;--muted:#9BB0C2;--line:#26405A;--surface:#12212F;--brand:#8394FF}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,'Segoe UI',sans-serif}
+main{max-width:720px;margin:0 auto;padding:24px 18px 64px}a{color:var(--brand)}
+h1{font-size:34px;letter-spacing:-.03em;margin:8px 0}h2{font-size:21px;margin:36px 0 8px}
+p{margin:8px 0}.muted{color:var(--muted)}
+pre{background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+table{border-collapse:collapse;width:100%;font-size:14px;display:block;overflow-x:auto}th,td{padding:8px 12px 8px 0;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+</style>
+</head>
+<body>
+<main>
+<p><a href="/">&larr; PlexShield</a></p>
+<h1>PlexShield API</h1>
+<p class="muted">Free, open source, no key needed. Check Solana tokens, wallets, links and transactions before you sign. A check is a risk signal, not a guarantee.</p>
+
+<h2>Check a token, wallet or link</h2>
+<pre>GET /api/check?q=&lt;token mint | wallet address | link&gt;
+
+curl "https://shield.afriplexlab.xyz/api/check?q=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"</pre>
+
+<h2>Check a transaction</h2>
+<p>Send an unsigned, serialized transaction (base64) before the user signs it.</p>
+<pre>POST /api/tx
+{"tx": "&lt;base64 transaction&gt;"}
+
+curl -X POST https://shield.afriplexlab.xyz/api/tx \
+  -H "content-type: application/json" \
+  -d '{"tx":"..."}'</pre>
+
+<h2>Response</h2>
+<pre>{
+  "input": "EPjF...",
+  "type": "token",            // token | wallet | program | link | transaction | unknown
+  "title": "Token: USDC",
+  "verdict": { "level": "safe", "label": "Safe", "score": 0 },
+  "summary": "...",
+  "categories": { "contract": "clear", "holders": "clear", "history": "clear", "market": "clear" },
+  "findings": [
+    { "level": "ok", "title": "Supply is fixed", "detail": "...", "points": 0, "cat": "contract" }
+  ],
+  "tables": [ { "title": "Top holders", "columns": ["#","Owner","% of supply"], "rows": [["1","...","12.50%"]] } ],
+  "meta": { "market": { "liquidityUsd": 5000000, "volume24h": 12000, "ageSeconds": 9000000 }, "top10Pct": 45 },
+  "checkedAt": "2026-12-12T12:00:00.000Z"
+}</pre>
+<table>
+<tr><th>Field</th><th>Meaning</th></tr>
+<tr><td><code>verdict.level</code></td><td><code>safe</code>, <code>risky</code>, <code>danger</code> or <code>unknown</code> (shown as Unverified). Unknown means we could not confirm safety. Treat it as not safe.</td></tr>
+<tr><td><code>verdict.score</code></td><td>Risk score from 0 to 100. Higher is riskier.</td></tr>
+<tr><td><code>findings[].level</code></td><td><code>ok</code>, <code>info</code>, <code>warn</code> or <code>bad</code>.</td></tr>
+<tr><td><code>categories</code></td><td>Tokens only: <code>clear</code>, <code>caution</code>, <code>high</code> or <code>unknown</code> for contract, holders, history and market.</td></tr>
+</table>
+
+<h2>Limits and errors</h2>
+<p>30 checks per minute per IP. CORS is open, so you can call it from a browser. Errors return JSON like <code>{"error":"..."}</code> with status 400 (bad input), 405, 429 (slow down) or 502 (network trouble).</p>
+
+<h2>What it uses</h2>
+<p>Solana RPC for on-chain data and DexScreener for market data. Nothing you check is stored on our server.</p>
+
+<h2>Integrate it</h2>
+<pre>const r = await fetch(
+  "https://shield.afriplexlab.xyz/api/check?q=" + encodeURIComponent(address)
+);
+const data = await r.json();
+if (data.verdict.level === "danger") { /* warn the user */ }</pre>
+<p>Building a wallet or dApp? The <a href="https://github.com/Web3Born/plexshield/tree/main/extension">PlexShield Guard</a> extension shows how to review transactions before signing.</p>
+</main>
+</body>
+</html>

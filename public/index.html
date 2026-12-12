@@ -97,6 +97,25 @@ details.f[open] summary::after{transform:rotate(180deg)}
 .stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
 .stat b{display:block;font:700 18px/1.2 var(--display);overflow-wrap:anywhere}
 .stat span{font-size:12px;color:var(--muted)}
+.cats{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
+.cat{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;border:1.5px solid var(--c);color:var(--c)}
+.c-clear{--c:var(--safe)}.c-caution{--c:var(--risky)}.c-high{--c:var(--danger)}.c-unknown{--c:var(--unknown)}
+details.tbl{margin-top:16px;border:1.5px solid var(--line);border-radius:14px;padding:0 14px}
+details.tbl summary{cursor:pointer;font-weight:700;min-height:46px;display:flex;align-items:center}
+.scroll{overflow-x:auto;margin:0 -14px;padding:0 14px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 10px 8px 0;text-align:left;border-top:1px solid var(--line);white-space:nowrap}
+th{font-size:12px;color:var(--muted);font-weight:600}
+td.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.cv{font-weight:700;color:var(--lvl)}
+.wtools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.witem{display:flex;gap:10px;align-items:center;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.witem .dot{flex:none}
+.witem button.open{flex:1;min-width:0;text-align:left;background:none;border:0;padding:4px 0;min-height:44px}
+.witem .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.witem .sub{font-size:13px;color:var(--muted)}
+.chg{display:inline-block;font-size:12px;font-weight:700;color:var(--danger);border:1.5px solid var(--danger);border-radius:999px;padding:1px 8px;margin-left:6px}
+.witem .x{background:none;border:0;color:var(--muted);font-size:20px;min-width:44px;min-height:44px}
 
 .scan{padding:22px 20px}
 .scan .st{font:700 20px var(--display);margin:0 0 14px}
@@ -150,7 +169,7 @@ footer{margin-top:40px;border-top:2px solid var(--ink);padding-top:22px;color:va
 
   <form id="form" class="field" autocomplete="off">
     <label class="sr" for="q">Token address, wallet address or link</label>
-    <input id="q" type="text" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Paste address, link or transaction">
+    <input id="q" type="text" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Paste address, link, transaction, or 2-4 tokens to compare">
     <button type="submit" id="go">Check</button>
   </form>
   <div class="meta">
@@ -158,10 +177,20 @@ footer{margin-top:40px;border-top:2px solid var(--ink);padding-top:22px;color:va
     <button type="button" class="chip" id="paste">Paste</button>
     <button type="button" class="chip" data-ex="EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v">Try USDC</button>
     <button type="button" class="chip" data-ex="https://phantom-airdrop-claim.top">Try a fake link</button>
+    <button type="button" class="chip" data-ex="EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN">Compare tokens</button>
     <button type="button" class="chip" data-ex="AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAIEAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQECAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDBt324ddloZPZy+FGzut5rBy0he1fWzeROoz1hX7/AKkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQEDAwECAAkE//////////8=">Try a risky transaction</button>
   </div>
 
   <section id="result" aria-live="polite"></section>
+
+  <section class="block" id="watch" hidden>
+    <h2>Watchlist</h2>
+    <div class="wtools">
+      <button type="button" class="chip" id="wRefresh">Refresh all</button>
+      <button type="button" class="chip" id="wCsv">Export CSV</button>
+    </div>
+    <div id="wList"></div>
+  </section>
 
   <section class="block" id="history" hidden>
     <h2>Recent checks</h2>
@@ -196,10 +225,11 @@ footer{margin-top:40px;border-top:2px solid var(--ink);padding-top:22px;color:va
     <p class="ftag">Check before you sign.</p>
     <nav class="flinks" aria-label="Footer links">
       <a class="pri" href="https://github.com/Web3Born/plexshield/issues/new" target="_blank" rel="noopener">Report a scam</a>
+      <a href="/docs.html">API docs</a>
       <a href="https://github.com/Web3Born/plexshield" target="_blank" rel="noopener">GitHub</a>
       <a href="https://afriplexlab.xyz" target="_blank" rel="noopener">AfriPlex Blockchain Lab</a>
     </nav>
-    <p class="fine2">Built by AfriPlex Blockchain Lab, in Africa, for the Solana community. Open source (MIT). Version 0.5.</p>
+    <p class="fine2">Built by AfriPlex Blockchain Lab, in Africa, for the Solana community. Open source (MIT). Version 0.6.</p>
     <p class="fine2">PlexShield shows risk signals, not guarantees, and is not financial advice. Your recent checks stay on your phone.</p>
   </footer>
 </main>
@@ -216,6 +246,7 @@ footer{margin-top:40px;border-top:2px solid var(--ink);padding-top:22px;color:va
   var STEPS = {
     address: ['Reading the account on Solana', 'Checking mint and freeze powers', 'Looking at who holds the supply', 'Checking how old it is'],
     link: ['Reading the domain', 'Comparing with real sites', 'Looking for scam wording'],
+    compare: ['Checking each token', 'Reading holders and liquidity', 'Building the comparison'],
     tx: ['Decoding the transaction', 'Checking permissions it asks for', 'Simulating it on Solana']
   };
 
@@ -235,10 +266,16 @@ footer{margin-top:40px;border-top:2px solid var(--ink);padding-top:22px;color:va
   function kindOf(q) {
     q = q.trim();
     if (!q) return '';
+    if (compareList(q)) return 'compare';
     if (q.length >= 100 && /^[A-Za-z0-9+\/_=\s-]+$/.test(q)) return 'tx';
     if (B58.test(q)) return 'address';
     if (/\./.test(q) || /^https?:/i.test(q)) return 'link';
     return '';
+  }
+  function compareList(q) {
+    var parts = q.trim().split(/[\s,]+/).filter(Boolean);
+    if (parts.length < 2 || parts.length > 4) return null;
+    return parts.every(function (x) { return B58.test(x); }) ? parts.filter(function (x, i) { return parts.indexOf(x) === i; }) : null;
   }
   function short(s) { return s.length > 22 ? s.slice(0, 6) + '\u2026' + s.slice(-5) : s; }
   function toast(msg) {
@@ -267,6 +304,13 @@ footer{margin-top:40px;border-top:2px solid var(--ink);padding-top:22px;color:va
       localStorage.setItem('ps_h', JSON.stringify(l.slice(0, 8)));
     } catch (e) {}
     renderHist();
+  renderW();
+  $('#wRefresh').addEventListener('click', refreshAll);
+  $('#wCsv').addEventListener('click', function () {
+    var q = function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; };
+    var rows = [['name', 'address', 'verdict', 'risk_score', 'checked']].concat(loadW().map(function (x) { return [x.name, x.q, x.lab, x.s, new Date(x.t).toISOString()]; }));
+    download('plexshield-watchlist.csv', rows.map(function (r) { return r.map(q).join(','); }).join('\n'), 'text/csv');
+  });
   }
   function renderHist() {
     var l = loadHist(), box = $('#history'), list = $('#histList');
@@ -331,6 +375,137 @@ footer{margin-top:40px;border-top:2px solid var(--ink);padding-top:22px;color:va
     var body = 'Address or link: ' + r.input + '\nPlexShield verdict: ' + r.verdict.label + '\n\nWhy this is a scam (what happened, links, screenshots):\n';
     return 'https://github.com/Web3Born/plexshield/issues/new?title=' + encodeURIComponent('Scam report: ' + short(r.input)) + '&body=' + encodeURIComponent(body);
   }
+
+  /* analyst blocks */
+  var CATNAMES = { contract: 'Contract', holders: 'Holders', history: 'History', market: 'Market' };
+  var CATLAB = { clear: 'clear', caution: 'caution', high: 'high risk', unknown: 'unclear' };
+  function catsRow(r) {
+    if (!r.categories) return null;
+    return h('div', { class: 'cats', 'aria-label': 'Risk by area' }, Object.keys(CATNAMES).map(function (k) {
+      var v = r.categories[k] || 'unknown';
+      return h('span', { class: 'cat c-' + v, text: CATNAMES[k] + ': ' + CATLAB[v] });
+    }));
+  }
+  function cell(c) { return B58.test(c) ? short(c) : c; }
+  function tablesBlock(r) {
+    return (r.tables || []).map(function (t) {
+      var head = h('tr', null, t.columns.map(function (c) { return h('th', { text: c }); }));
+      var rows = t.rows.map(function (row) {
+        return h('tr', null, row.map(function (c) { var td = h('td', { class: B58.test(c) ? 'mono' : '', text: cell(c) }); td.title = c; return td; }));
+      });
+      return h('details', { class: 'tbl', open: t.rows.length <= 6 }, [
+        h('summary', { text: t.title }),
+        h('div', { class: 'scroll' }, [h('table', null, [h('thead', null, [head]), h('tbody', null, rows)])]),
+        t.note ? h('p', { class: 'fine', text: t.note }) : null
+      ]);
+    });
+  }
+  function download(name, text, type) {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type: type }));
+    a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  }
+  function reportText(r) {
+    var lines = ['PlexShield report: ' + r.title, r.input, 'Verdict: ' + r.verdict.label + (r.verdict.level === 'unknown' ? '' : ' (risk ' + r.verdict.score + '/100)'), r.summary, ''];
+    [['Red flags', ['bad', 'warn']], ['Good signs', ['ok']], ['Good to know', ['info']]].forEach(function (g) {
+      var items = r.findings.filter(function (x) { return g[1].indexOf(x.level) >= 0; });
+      if (!items.length) return;
+      lines.push(g[0]);
+      items.forEach(function (x) { lines.push('- ' + x.title + ': ' + x.detail); });
+      lines.push('');
+    });
+    lines.push('Checked ' + r.checkedAt + ' with PlexShield (shield.afriplexlab.xyz). A check, not a guarantee.');
+    return lines.join('\n');
+  }
+
+  /* watchlist (stored on this phone only) */
+  function loadW() { try { return JSON.parse(localStorage.getItem('ps_w') || '[]'); } catch (e) { return []; } }
+  function saveW(l) { try { localStorage.setItem('ps_w', JSON.stringify(l.slice(0, 20))); } catch (e) {} renderW(); }
+  function inW(q) { return loadW().some(function (x) { return x.q === q; }); }
+  function toggleW(r) {
+    var l = loadW(), i = l.map(function (x) { return x.q; }).indexOf(r.input);
+    if (i >= 0) { l.splice(i, 1); toast('Removed from watchlist'); }
+    else { l.unshift({ q: r.input, name: r.title, l: r.verdict.level, lab: r.verdict.label, s: r.verdict.score, t: Date.now(), chg: '' }); toast('Added to watchlist'); }
+    saveW(l);
+  }
+  function renderW() {
+    var l = loadW(), box = $('#watch'), list = $('#wList');
+    list.textContent = '';
+    box.hidden = !l.length;
+    l.forEach(function (x, i) {
+      var sub = h('div', { class: 'sub' }, [short(x.q) + ' \u00B7 ' + x.lab]);
+      if (x.chg) sub.appendChild(h('span', { class: 'chg', text: 'Was ' + x.chg }));
+      list.appendChild(h('div', { class: 'witem lvl-' + x.l }, [
+        h('span', { class: 'dot' }),
+        h('button', { type: 'button', class: 'open', onclick: function () { input.value = x.q; input.dispatchEvent(new Event('input')); run(x.q); } },
+          [h('div', { class: 'nm', text: x.name }), sub]),
+        h('button', { type: 'button', class: 'x', 'aria-label': 'Remove ' + x.name, onclick: function () { var a = loadW(); a.splice(i, 1); saveW(a); } }, ['\u00D7'])
+      ]));
+    });
+  }
+  function refreshAll() {
+    var btn = $('#wRefresh'), l = loadW(), i = 0;
+    if (!l.length) return;
+    btn.disabled = true;
+    (function next() {
+      if (i >= l.length) { btn.disabled = false; btn.textContent = 'Refresh all'; saveW(l); toast('Watchlist updated'); return; }
+      btn.textContent = 'Refreshing ' + (i + 1) + '/' + l.length;
+      var x = l[i++];
+      fetch('/api/check?q=' + encodeURIComponent(x.q)).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+        if (d && d.verdict) {
+          if (d.verdict.level !== x.l) x.chg = x.lab;
+          x.l = d.verdict.level; x.lab = d.verdict.label; x.s = d.verdict.score; x.t = Date.now(); x.name = d.title;
+        }
+      }).catch(function () {}).then(function () { setTimeout(next, 400); });
+    })();
+  }
+
+  /* compare 2-4 tokens */
+  function pctText(v) { return v == null ? '\u2013' : v.toFixed(0) + '%'; }
+  function runCompare(list) {
+    go.disabled = true; go.textContent = 'Checking'; form.classList.add('scanning');
+    var stop = scanning('compare');
+    out.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    var minWait = new Promise(function (res) { setTimeout(res, 800); });
+    var calls = list.map(function (q) {
+      return fetch('/api/check?q=' + encodeURIComponent(q)).then(function (res) { return res.json().then(function (d) { return res.ok ? d : null; }); }).catch(function () { return null; });
+    });
+    Promise.all([Promise.all(calls), minWait]).then(function (v) {
+      stop();
+      var res = v[0];
+      var rows = [
+        ['Verdict', function (r) { return h('span', { class: 'cv lvl-' + r.verdict.level, text: r.verdict.label }); }],
+        ['Risk score', function (r) { return r.verdict.level === 'unknown' ? '\u2013' : String(r.verdict.score); }],
+        ['Liquidity', function (r) { return r.meta.market ? usd(r.meta.market.liquidityUsd) : '\u2013'; }],
+        ['24h volume', function (r) { return r.meta.market ? usd(r.meta.market.volume24h) : '\u2013'; }],
+        ['Pool age', function (r) { return r.meta.market ? ageOf(r.meta.market.ageSeconds) : '\u2013'; }],
+        ['Top 10 hold', function (r) { return pctText(r.meta.top10Pct); }],
+        ['Can mint more', function (r) { return r.type !== 'token' ? '\u2013' : r.meta.mintAuthority ? 'Yes' : 'No'; }],
+        ['Can freeze', function (r) { return r.type !== 'token' ? '\u2013' : r.meta.freezeAuthority ? 'Yes' : 'No'; }]
+      ];
+      var head = h('tr', null, [h('th', { text: '' })].concat(res.map(function (r, i) {
+        return h('th', { text: r ? r.title.replace('Token: ', '') : short(list[i]) });
+      })));
+      var body = rows.map(function (row) {
+        return h('tr', null, [h('th', { text: row[0] })].concat(res.map(function (r) {
+          if (!r) return h('td', { text: 'Failed' });
+          var c = row[1](r);
+          return h('td', null, [c]);
+        })));
+      });
+      out.textContent = '';
+      out.appendChild(h('div', { class: 'card' }, [h('div', { class: 'body' }, [
+        h('div', { class: 'what' }, [h('div', { class: 'kindline', text: 'Comparing ' + list.length + ' tokens' })]),
+        h('div', { class: 'scroll' }, [h('table', null, [h('thead', null, [head]), h('tbody', null, body)])]),
+        h('p', { class: 'fine', text: 'Tap a token on its own to see every finding. A comparison is a starting point, not advice.' })
+      ])]));
+      res.forEach(function (r) { if (r) saveHist(r); });
+    }).catch(function () { stop(); fail('Could not compare these right now. Try again.'); })
+      .then(function () { go.disabled = false; go.textContent = 'Check'; form.classList.remove('scanning'); });
+  }
+
   function render(r) {
     out.textContent = '';
     var lv = r.verdict.level;
@@ -347,7 +522,14 @@ footer{margin-top:40px;border-top:2px solid var(--ink);padding-top:22px;color:va
     if (r.type === 'token') acts.push(h('a', { class: 'act', href: 'https://solscan.io/token/' + encodeURIComponent(r.input), target: '_blank', rel: 'noopener' }, ['Open in Solscan']));
     if (r.type === 'wallet' || r.type === 'program') acts.push(h('a', { class: 'act', href: 'https://solscan.io/account/' + encodeURIComponent(r.input), target: '_blank', rel: 'noopener' }, ['Open in Solscan']));
 
-    if (!isTxResult) acts.push(h('a', { class: 'act', href: reportUrl(r), target: '_blank', rel: 'noopener' }, ['Report']));
+    if (!isTxResult) {
+      acts.push(h('button', { class: 'act', type: 'button', onclick: function (e) { toggleW(r); e.currentTarget.textContent = inW(r.input) ? 'Watching \u2713' : 'Watch'; } }, [inW(r.input) ? 'Watching \u2713' : 'Watch']));
+    }
+    acts.push(h('button', { class: 'act', type: 'button', onclick: function () {
+      if (navigator.clipboard) navigator.clipboard.writeText(reportText(r)).then(function () { toast('Report copied'); }, function () { toast('Could not copy'); });
+    } }, ['Copy report']));
+    acts.push(h('button', { class: 'act', type: 'button', onclick: function () { download('plexshield-' + r.type + '.json', JSON.stringify(r, null, 2), 'application/json'); } }, ['JSON']));
+    if (!isTxResult) acts.push(h('a', { class: 'act', href: reportUrl(r), target: '_blank', rel: 'noopener' }, ['Report scam']));
     var flags = r.findings.filter(function (x) { return x.level === 'bad' || x.level === 'warn'; });
     var goods = r.findings.filter(function (x) { return x.level === 'ok'; });
     var infos = r.findings.filter(function (x) { return x.level === 'info'; });
@@ -359,9 +541,12 @@ footer{margin-top:40px;border-top:2px solid var(--ink);padding-top:22px;color:va
         h('div', { class: 'what' }, [h('div', { class: 'kindline', text: r.title }), h('div', { class: 'addr', text: r.input }), h('div', { class: 'actions' }, acts)]),
         h('p', { class: 'summary', text: r.summary }),
         statsRow(r),
-        group('Red flags', flags, true), group('Good signs', goods, false), group('Good to know', infos, false),
+        catsRow(r),
+        group('Red flags', flags, true), group('Good signs', goods, false), group('Good to know', infos, false)
+      ].concat(tablesBlock(r)).concat([
         h('p', { class: 'fine', text: (SCOPE[r.type] || '') + ' Checked just now with public data. Always double check big transactions.' })
       ])
+      )
     ]);
     out.appendChild(card);
   }
@@ -378,6 +563,8 @@ footer{margin-top:40px;border-top:2px solid var(--ink);padding-top:22px;color:va
   function run(q) {
     q = (q || '').trim();
     if (!q) { fail('Paste a token address, wallet address or link first.'); return; }
+    var cmp = compareList(q);
+    if (cmp) return runCompare(cmp);
     go.disabled = true; go.textContent = 'Checking'; form.classList.add('scanning');
     var stop = scanning(kindOf(q) || 'link');
     out.scrollIntoView({ block: 'start', behavior: 'smooth' });
@@ -395,7 +582,7 @@ footer{margin-top:40px;border-top:2px solid var(--ink);padding-top:22px;color:va
   form.addEventListener('submit', function (e) { e.preventDefault(); run(input.value); });
   input.addEventListener('input', function () {
     var k = kindOf(input.value);
-    kindEl.hidden = !k; kindEl.textContent = k === 'address' ? 'Solana address' : k === 'tx' ? 'Transaction' : 'Link';
+    kindEl.hidden = !k; kindEl.textContent = k === 'address' ? 'Solana address' : k === 'tx' ? 'Transaction' : k === 'compare' ? 'Compare ' + compareList(input.value).length + ' tokens' : 'Link';
   });
   $('#paste').addEventListener('click', function () {
     if (!navigator.clipboard || !navigator.clipboard.readText) { fail('Long-press the box and choose Paste.'); return; }

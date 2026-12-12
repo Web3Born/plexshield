@@ -57,6 +57,17 @@ sh scripts/push.sh plexshield # creates the repo (public) and pushes
 3. Tap **Deploy**. Every `git push` redeploys automatically.
 4. Add your domain (for example `shield.afriplexlab.xyz`) under Project > Settings > Domains.
 
+## What is new in v0.6: analyst tools
+
+- **Top holders table** with owner wallets and % of supply.
+- **Risk by area** for tokens: Contract, Holders, History and Market show clear, caution, high risk or unclear.
+- **More market data:** price changes, buy and sell counts, liquidity against market cap, and whether the project lists a website or socials. The listed website is also scanned for lookalike scam domains.
+- **Wallet portfolio scan:** what a wallet holds, estimated value, thin or unpriced holdings (common spam airdrops).
+- **Compare 2 to 4 tokens** side by side: paste the addresses separated by spaces.
+- **Watchlist** saved on your phone, with a Refresh all button that shows when a verdict changed.
+- **Export:** copy a plain-text report, download JSON, or export the watchlist as CSV.
+- **API docs page** at `/docs`.
+
 ## What is new in v0.5
 
 - **Market data for tokens** (DexScreener, no key needed): liquidity, 24h volume, pool age, price swings. Thin liquidity and missing trading pools are flagged.
