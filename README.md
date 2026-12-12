@@ -57,6 +57,23 @@ sh scripts/push.sh plexshield # creates the repo (public) and pushes
 3. Tap **Deploy**. Every `git push` redeploys automatically.
 4. Add your domain (for example `shield.afriplexlab.xyz`) under Project > Settings > Domains.
 
+## What is new in v0.3: transaction check
+
+Paste a serialized transaction (base64) before you sign. PlexShield decodes it locally and flags:
+
+- Unlimited token spending permissions (the classic wallet drainer)
+- Handing your token account or wallet to another address (SetAuthority, Assign)
+- Programs it does not recognise
+- Hidden accounts (address lookup tables)
+- Simulation on Solana: errors, and transactions that take almost all of your SOL
+
+```
+POST /api/tx
+{"tx": "<base64 transaction>"}
+```
+
+Token balance changes are not simulated yet. It is on the roadmap.
+
 ## What is new in v0.2
 
 - New mobile-first interface: risk score ring, red flags first, expandable reasons
@@ -66,7 +83,8 @@ sh scripts/push.sh plexshield # creates the repo (public) and pushes
 
 ## Roadmap
 
-- [ ] Transaction check before signing (simulate and explain what a transaction will do)
+- [x] Transaction check before signing (v0.3)
+- [ ] Simulate token balance changes, not only SOL
 - [ ] Mobile Wallet Adapter integration for Solana Seeker / dApp Store
 - [ ] Community-verified blocklist (`data/blocklist.json`) with pull requests
 - [ ] Token metadata and liquidity checks

@@ -142,11 +142,11 @@ footer{margin-top:40px;border-top:2px solid var(--ink);padding-top:22px;color:va
   </div>
 
   <h1>Check before you sign.</h1>
-  <p class="lede">Paste a Solana token, wallet or link. Get a clear verdict in seconds, in plain words.</p>
+  <p class="lede">Paste a Solana token, wallet, link or transaction. Get a clear verdict in seconds, in plain words.</p>
 
   <form id="form" class="field" autocomplete="off">
     <label class="sr" for="q">Token address, wallet address or link</label>
-    <input id="q" type="text" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Paste address or link">
+    <input id="q" type="text" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Paste address, link or transaction">
     <button type="submit" id="go">Check</button>
   </form>
   <div class="meta">
@@ -154,6 +154,7 @@ footer{margin-top:40px;border-top:2px solid var(--ink);padding-top:22px;color:va
     <button type="button" class="chip" id="paste">Paste</button>
     <button type="button" class="chip" data-ex="EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v">Try USDC</button>
     <button type="button" class="chip" data-ex="https://phantom-airdrop-claim.top">Try a fake link</button>
+    <button type="button" class="chip" data-ex="AQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAIEAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQECAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDBt324ddloZPZy+FGzut5rBy0he1fWzeROoz1hX7/AKkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQEDAwECAAkE//////////8=">Try a risky transaction</button>
   </div>
 
   <section id="result" aria-live="polite"></section>
@@ -167,7 +168,7 @@ footer{margin-top:40px;border-top:2px solid var(--ink);padding-top:22px;color:va
   <section class="block">
     <h2>How it works</h2>
     <div class="steps">
-      <div class="step"><b>1</b><h3>Paste</h3><p>A token or wallet address, or any link someone sent you.</p></div>
+      <div class="step"><b>1</b><h3>Paste</h3><p>A token or wallet address, a link, or a transaction before you sign it.</p></div>
       <div class="step"><b>2</b><h3>We check</h3><p>Live Solana data, scam patterns and lookalike site detection.</p></div>
       <div class="step"><b>3</b><h3>You decide</h3><p>Safe, Risky or Danger, with the reasons in plain words.</p></div>
     </div>
@@ -210,7 +211,8 @@ footer{margin-top:40px;border-top:2px solid var(--ink);padding-top:22px;color:va
   var MARKLAB = { ok: 'Good sign', warn: 'Warning', bad: 'Serious', info: 'Info' };
   var STEPS = {
     address: ['Reading the account on Solana', 'Checking mint and freeze powers', 'Looking at who holds the supply', 'Checking how old it is'],
-    link: ['Reading the domain', 'Comparing with real sites', 'Looking for scam wording']
+    link: ['Reading the domain', 'Comparing with real sites', 'Looking for scam wording'],
+    tx: ['Decoding the transaction', 'Checking permissions it asks for', 'Simulating it on Solana']
   };
 
   function h(tag, attrs, kids) {
@@ -229,6 +231,7 @@ footer{margin-top:40px;border-top:2px solid var(--ink);padding-top:22px;color:va
   function kindOf(q) {
     q = q.trim();
     if (!q) return '';
+    if (q.length >= 100 && /^[A-Za-z0-9+\/_=\s-]+$/.test(q)) return 'tx';
     if (B58.test(q)) return 'address';
     if (/\./.test(q) || /^https?:/i.test(q)) return 'link';
     return '';
@@ -253,6 +256,7 @@ footer{margin-top:40px;border-top:2px solid var(--ink);padding-top:22px;color:va
   /* history */
   function loadHist() { try { return JSON.parse(localStorage.getItem('ps_h') || '[]'); } catch (e) { return []; } }
   function saveHist(r) {
+    if (r.type === 'transaction') return;
     try {
       var l = loadHist().filter(function (x) { return x.q !== r.input; });
       l.unshift({ q: r.input, l: r.verdict.level, lab: r.verdict.label });
@@ -306,7 +310,8 @@ footer{margin-top:40px;border-top:2px solid var(--ink);padding-top:22px;color:va
     var top = r.findings.filter(function (x) { return x.level === 'bad'; })[0] || r.findings.filter(function (x) { return x.level === 'warn'; })[0];
     var why = top ? top.title : (lv === 'safe' ? 'No red flags in the checks we ran.' : 'We could not confirm this one.');
 
-    var acts = [
+    var isTxResult = r.type === 'transaction';
+    var acts = isTxResult ? [] : [
       h('button', { class: 'act pri', type: 'button', onclick: function () { share(r); } }, ['Share result']),
       h('button', { class: 'act', type: 'button', onclick: function () {
         if (navigator.clipboard) navigator.clipboard.writeText(r.input).then(function () { toast('Copied'); });
@@ -348,7 +353,9 @@ footer{margin-top:40px;border-top:2px solid var(--ink);padding-top:22px;color:va
     var stop = scanning(kindOf(q) || 'link');
     out.scrollIntoView({ block: 'start', behavior: 'smooth' });
     var minWait = new Promise(function (res) { setTimeout(res, 800); });
-    var call = fetch('/api/check?q=' + encodeURIComponent(q)).then(function (res) {
+    var isTx = kindOf(q) === 'tx';
+    var req = isTx ? fetch('/api/tx', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ tx: q }) }) : fetch('/api/check?q=' + encodeURIComponent(q));
+    var call = req.then(function (res) {
       return res.json().then(function (d) { if (!res.ok) throw new Error(d.error || 'Something went wrong.'); return d; });
     });
     Promise.all([call, minWait]).then(function (v) { stop(); render(v[0]); saveHist(v[0]); })
@@ -359,7 +366,7 @@ footer{margin-top:40px;border-top:2px solid var(--ink);padding-top:22px;color:va
   form.addEventListener('submit', function (e) { e.preventDefault(); run(input.value); });
   input.addEventListener('input', function () {
     var k = kindOf(input.value);
-    kindEl.hidden = !k; kindEl.textContent = k === 'address' ? 'Solana address' : 'Link';
+    kindEl.hidden = !k; kindEl.textContent = k === 'address' ? 'Solana address' : k === 'tx' ? 'Transaction' : 'Link';
   });
   $('#paste').addEventListener('click', function () {
     if (!navigator.clipboard || !navigator.clipboard.readText) { fail('Long-press the box and choose Paste.'); return; }
