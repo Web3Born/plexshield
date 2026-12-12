@@ -1,7 +1,7 @@
 # PlexShield
 
 **Check before you sign.** A free, open-source safety checker for Solana tokens, wallets and links.
-Built by [AfriPlex Lab](https://afriplexlab.xyz).
+Built by [AfriPlex Blockchain Lab](https://afriplexlab.xyz).
 
 Paste a token address, wallet address or link and get **Safe**, **Risky**, **Danger** or **Unverified**, with plain-language reasons.
 

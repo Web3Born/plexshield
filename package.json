@@ -1,6 +1,6 @@
 {
   "name": "plexshield",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Check before you sign. Free, open-source safety checker for Solana tokens, wallets and links.",
   "main": "server.js",
   "scripts": {

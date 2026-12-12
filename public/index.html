@@ -114,8 +114,15 @@ section.block h2{font:700 22px var(--display);letter-spacing:-.02em;margin:0 0 1
 .tips{background:var(--ink);color:var(--bg);border-radius:20px;padding:22px}
 .tips h2{margin:0 0 10px;color:var(--bg)}
 .tips ul{margin:0;padding-left:20px}.tips li{margin:8px 0}
-footer{margin-top:34px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
-footer a{color:inherit}
+footer{margin-top:40px;border-top:2px solid var(--ink);padding-top:22px;color:var(--muted);font-size:13px}
+.fbrand{display:flex;align-items:center;gap:10px;color:var(--ink);font:700 19px/1 var(--display);letter-spacing:-.02em}
+.fbrand svg{width:24px;height:24px}
+.ftag{margin:6px 0 0;color:var(--ink);font-weight:500;font-size:15px}
+.flinks{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.flinks a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;font-weight:600;font-size:14px;text-decoration:none}
+.flinks a:hover{border-color:var(--ink)}
+.flinks a.pri{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.fine2{margin:8px 0 0;line-height:1.5}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:.25s}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -177,7 +184,18 @@ footer a{color:inherit}
   </section>
 
   <footer>
-    By <a href="https://afriplexlab.xyz">AfriPlex Lab</a>. Open source. PlexShield shows risk signals, not guarantees, and is not financial advice.
+    <div class="fbrand">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4L54 12V30C54 44 44 54 32 60C20 54 10 44 10 30V12Z" fill="#2B46E8"/><path d="M32 4L54 12V30C54 44 44 54 32 60Z" fill="#5C74FF"/><path d="M21 32L29 40L44 23" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      PlexShield
+    </div>
+    <p class="ftag">Check before you sign.</p>
+    <nav class="flinks" aria-label="Footer links">
+      <a class="pri" href="https://github.com/Web3Born/plexshield/issues/new" target="_blank" rel="noopener">Report a scam</a>
+      <a href="https://github.com/Web3Born/plexshield" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://afriplexlab.xyz" target="_blank" rel="noopener">AfriPlex Blockchain Lab</a>
+    </nav>
+    <p class="fine2">Built by AfriPlex Blockchain Lab, in Africa, for the Solana community. Open source (MIT). Version 0.2.</p>
+    <p class="fine2">PlexShield shows risk signals, not guarantees, and is not financial advice. Your recent checks stay on your phone.</p>
   </footer>
 </main>
 <div class="toast" id="toast" role="status"></div>
