@@ -93,6 +93,10 @@ details.f[open] summary::after{transform:rotate(180deg)}
 .ft{font-weight:700;line-height:1.3;padding-top:2px}
 .fd{margin:0 0 14px 36px;color:var(--muted);font-size:14.5px}
 .fine{color:var(--muted);font-size:13px;margin:16px 0 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 0}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+.stat b{display:block;font:700 18px/1.2 var(--display);overflow-wrap:anywhere}
+.stat span{font-size:12px;color:var(--muted)}
 
 .scan{padding:22px 20px}
 .scan .st{font:700 20px var(--display);margin:0 0 14px}
@@ -195,7 +199,7 @@ footer{margin-top:40px;border-top:2px solid var(--ink);padding-top:22px;color:va
       <a href="https://github.com/Web3Born/plexshield" target="_blank" rel="noopener">GitHub</a>
       <a href="https://afriplexlab.xyz" target="_blank" rel="noopener">AfriPlex Blockchain Lab</a>
     </nav>
-    <p class="fine2">Built by AfriPlex Blockchain Lab, in Africa, for the Solana community. Open source (MIT). Version 0.4.</p>
+    <p class="fine2">Built by AfriPlex Blockchain Lab, in Africa, for the Solana community. Open source (MIT). Version 0.5.</p>
     <p class="fine2">PlexShield shows risk signals, not guarantees, and is not financial advice. Your recent checks stay on your phone.</p>
   </footer>
 </main>
@@ -304,6 +308,29 @@ footer{margin-top:40px;border-top:2px solid var(--ink);padding-top:22px;color:va
     if (navigator.share) { navigator.share({ title: 'PlexShield check', text: text, url: url }).catch(function () {}); return; }
     if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { toast('Link copied'); }, function () { toast('Could not copy'); });
   }
+  var SCOPE = {
+    token: 'This checks the token\u2019s code and trading data. It cannot predict the price.',
+    wallet: 'This checks the address\u2019s age and activity. It cannot tell who owns it.',
+    program: 'This checks the program account. It cannot read what the program does.',
+    link: 'This checks the website address. It cannot see what the site does after you connect.',
+    transaction: 'This checks what the transaction asks for. Always confirm the amounts in your wallet.'
+  };
+  function usd(n) { return n >= 1e6 ? '$' + (n / 1e6).toFixed(1) + 'M' : n >= 1e3 ? '$' + (n / 1e3).toFixed(n >= 1e5 ? 0 : 1) + 'K' : '$' + Math.round(n); }
+  function ageOf(sec) {
+    if (sec == null) return 'n/a';
+    var d = sec / 86400;
+    return d < 1 ? Math.max(1, Math.round(sec / 3600)) + ' hours' : d < 60 ? Math.round(d) + ' days' : Math.round(d / 30) + ' months';
+  }
+  function stat(label, value) { return h('div', { class: 'stat' }, [h('b', { text: value }), h('span', { text: label })]); }
+  function statsRow(r) {
+    var m = r.meta && r.meta.market;
+    if (!m) return null;
+    return h('div', { class: 'stats' }, [stat('Liquidity', usd(m.liquidityUsd)), stat('24h volume', usd(m.volume24h)), stat('Pool age', ageOf(m.ageSeconds))]);
+  }
+  function reportUrl(r) {
+    var body = 'Address or link: ' + r.input + '\nPlexShield verdict: ' + r.verdict.label + '\n\nWhy this is a scam (what happened, links, screenshots):\n';
+    return 'https://github.com/Web3Born/plexshield/issues/new?title=' + encodeURIComponent('Scam report: ' + short(r.input)) + '&body=' + encodeURIComponent(body);
+  }
   function render(r) {
     out.textContent = '';
     var lv = r.verdict.level;
@@ -320,6 +347,7 @@ footer{margin-top:40px;border-top:2px solid var(--ink);padding-top:22px;color:va
     if (r.type === 'token') acts.push(h('a', { class: 'act', href: 'https://solscan.io/token/' + encodeURIComponent(r.input), target: '_blank', rel: 'noopener' }, ['Open in Solscan']));
     if (r.type === 'wallet' || r.type === 'program') acts.push(h('a', { class: 'act', href: 'https://solscan.io/account/' + encodeURIComponent(r.input), target: '_blank', rel: 'noopener' }, ['Open in Solscan']));
 
+    if (!isTxResult) acts.push(h('a', { class: 'act', href: reportUrl(r), target: '_blank', rel: 'noopener' }, ['Report']));
     var flags = r.findings.filter(function (x) { return x.level === 'bad' || x.level === 'warn'; });
     var goods = r.findings.filter(function (x) { return x.level === 'ok'; });
     var infos = r.findings.filter(function (x) { return x.level === 'info'; });
@@ -330,8 +358,9 @@ footer{margin-top:40px;border-top:2px solid var(--ink);padding-top:22px;color:va
       h('div', { class: 'body' }, [
         h('div', { class: 'what' }, [h('div', { class: 'kindline', text: r.title }), h('div', { class: 'addr', text: r.input }), h('div', { class: 'actions' }, acts)]),
         h('p', { class: 'summary', text: r.summary }),
+        statsRow(r),
         group('Red flags', flags, true), group('Good signs', goods, false), group('Good to know', infos, false),
-        h('p', { class: 'fine', text: 'Checked just now with public Solana data. Always double check big transactions.' })
+        h('p', { class: 'fine', text: (SCOPE[r.type] || '') + ' Checked just now with public data. Always double check big transactions.' })
       ])
     ]);
     out.appendChild(card);

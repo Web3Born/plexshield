@@ -57,6 +57,15 @@ sh scripts/push.sh plexshield # creates the repo (public) and pushes
 3. Tap **Deploy**. Every `git push` redeploys automatically.
 4. Add your domain (for example `shield.afriplexlab.xyz`) under Project > Settings > Domains.
 
+## What is new in v0.5
+
+- **Market data for tokens** (DexScreener, no key needed): liquidity, 24h volume, pool age, price swings. Thin liquidity and missing trading pools are flagged.
+- **Pump.fun detection.** Pump.fun style launches get a high-risk flag, because a clean contract does not make a token a good one.
+- **Honest verdicts.** A token is only called Safe when the contract is clean AND there is deep liquidity. Otherwise it shows Unverified.
+- **Token name and symbol** in the result, plus liquidity, volume and pool-age tiles.
+- **Plain-language scope note** on every result that says what the check does not cover.
+- **Report button** that opens a pre-filled scam report on GitHub.
+
 ## What is new in v0.4
 
 - **Token balance simulation.** Transaction checks now show what tokens you would send and receive (for example "You send 100 USDC", "You receive 0.5 SOL"), warn when a whole balance empties, and warn when you give tokens and get nothing back.
