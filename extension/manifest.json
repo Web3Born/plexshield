@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "PlexShield Guard",
+  "version": "0.1.0",
+  "description": "Check before you sign. Reviews Solana transactions for dangerous permissions before your wallet asks you to sign.",
+  "icons": { "16": "icons/icon-16.png", "48": "icons/icon-48.png", "128": "icons/icon-128.png" },
+  "action": { "default_title": "PlexShield", "default_popup": "popup.html" },
+  "background": { "service_worker": "background.js" },
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": ["https://shield.afriplexlab.xyz/*"],
+  "content_scripts": [
+    { "matches": ["https://*/*", "http://localhost/*"], "js": ["content-main.js"], "run_at": "document_start", "world": "MAIN" },
+    { "matches": ["https://*/*", "http://localhost/*"], "js": ["content-bridge.js"], "run_at": "document_start", "world": "ISOLATED" }
+  ],
+  "browser_specific_settings": { "gecko": { "id": "plexshield@afriplexlab.xyz", "strict_min_version": "128.0" } }
+}

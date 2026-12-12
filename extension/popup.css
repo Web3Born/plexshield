@@ -1,0 +1,6 @@
+body{width:320px;margin:0;padding:16px;font:14px/1.45 system-ui,-apple-system,sans-serif;color:#0E1B2B;background:#fff}
+header{display:flex;flex-direction:column;margin-bottom:12px}header b{font-size:18px}header span{color:#4A5B6C}
+.card{border-radius:14px;padding:14px;background:var(--bg);color:var(--fg)}
+.card .label{font:700 26px/1.1 system-ui}.card .host{font-size:12px;opacity:.8;word-break:break-all}.card p{margin:6px 0 0;color:#0E1B2B;font-weight:500}
+.muted{color:#4A5B6C}.row{display:flex;gap:8px;align-items:center;margin:14px 0 8px;font-weight:600}
+.fine{font-size:12px;color:#4A5B6C;margin:8px 0 0}a{color:#2B46E8}
