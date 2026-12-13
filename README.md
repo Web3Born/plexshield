@@ -57,6 +57,14 @@ sh scripts/push.sh plexshield # creates the repo (public) and pushes
 3. Tap **Deploy**. Every `git push` redeploys automatically.
 4. Add your domain (for example `shield.afriplexlab.xyz`) under Project > Settings > Domains.
 
+## What is new in v0.7: design refresh
+
+- Sticky navigation, cleaner hero with a faded grid, a command-bar style search box and trust line.
+- Icons throughout (actions, findings, theme), scrollable action row on phones.
+- Step-by-step scan progress instead of a spinner.
+- Desktop layout: the verdict sits in a side panel next to the details.
+- Refined light and dark palettes, softer shadows, tabular numbers for data.
+
 ## What is new in v0.6: analyst tools
 
 - **Top holders table** with owner wallets and % of supply.
