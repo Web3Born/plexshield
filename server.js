@@ -3,7 +3,7 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
-const { handleCheck, handleTx } = require('./lib/handler');
+const { handleCheck, handleTx, handleStatus, handleReport, handleIntel } = require('./lib/handler');
 
 const PUBLIC_DIR = path.join(__dirname, 'public');
 const PORT = Number(process.env.PORT) || 3000;
@@ -25,6 +25,9 @@ const server = http.createServer((req, res) => {
 
   if (pathname === '/api/check') return handleCheck(req, res);
   if (pathname === '/api/tx') return handleTx(req, res);
+  if (pathname === '/api/status') return handleStatus(req, res);
+  if (pathname === '/api/report') return handleReport(req, res);
+  if (pathname === '/api/intel') return handleIntel(req, res);
   if (pathname === '/api/health') {
     res.setHeader('content-type', 'application/json');
     return res.end('{"ok":true}');

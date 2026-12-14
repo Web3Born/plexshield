@@ -1,0 +1,5 @@
+{
+  "note": "PlexShield Intelligence: verified and reported threats. Every entry needs evidence. See INTEL_POLICY.md. Add entries with: node scripts/add-threat.js",
+  "updated": "2026-12-14",
+  "entries": []
+}

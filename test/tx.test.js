@@ -1,4 +1,5 @@
 'use strict';
+process.env.PLEXSHIELD_NO_CACHE = '1';
 const assert = require('assert');
 const m = require('./make-tx');
 const { b58enc } = require('../lib/tx');

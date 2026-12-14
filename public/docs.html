@@ -64,6 +64,20 @@ curl -X POST https://shield.afriplexlab.xyz/api/tx \
 <h2>Limits and errors</h2>
 <p>30 checks per minute per IP. CORS is open, so you can call it from a browser. Errors return JSON like <code>{"error":"..."}</code> with status 400 (bad input), 405, 429 (slow down) or 502 (network trouble).</p>
 
+<h2>Threat intelligence</h2>
+<pre>GET /api/intel                // stats
+GET /api/intel?q=&lt;value&gt;      // is this wallet, token or site on the list?
+GET /api/intel?feed=1         // all verified entries</pre>
+<p class="muted">Every entry has evidence. See <a href="/intel.html">PlexShield Intelligence</a>.</p>
+
+<h2>Report a scam</h2>
+<pre>POST /api/report
+{"value":"https://scam.example","category":"phishing","description":"What happened","evidence":"https://..."}</pre>
+<p class="muted">Categories: phishing, rug_pull, drainer, fake_airdrop, impersonation, honeypot, other. Reports are reviewed before anything is listed. Limit: 5 per hour per IP.</p>
+
+<h2>Service status</h2>
+<pre>GET /api/status</pre>
+
 <h2>What it uses</h2>
 <p>Solana RPC for on-chain data and DexScreener for market data. Nothing you check is stored on our server.</p>
 

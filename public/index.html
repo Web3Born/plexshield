@@ -9,6 +9,9 @@
 <meta property="og:title" content="PlexShield: Check before you sign">
 <meta property="og:description" content="Paste a Solana token, wallet or link and get a plain-language safety verdict.">
 <link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -182,6 +185,37 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding:26px 0 40px;colo
 .fine2{margin:8px 0 0;line-height:1.5}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:999px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:50}
 .toast.show{opacity:1;transform:translate(-50%,0)}
+/* app shell */
+.view{display:block}
+.empty{color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:16px;padding:20px;margin:0}
+.tool{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:12px;box-shadow:var(--shadow)}
+.tool h3{margin:0 0 4px;font:700 18px var(--display)}.tool p{margin:0 0 10px;color:var(--muted);font-size:15px}
+.tool textarea{width:100%;display:block;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:14px;padding:12px;font:14px ui-monospace,Menlo,Consolas,monospace;margin-bottom:10px;resize:vertical}
+.statusrow{display:flex;flex-wrap:wrap;gap:8px}
+.spill{font-size:13px;font-weight:700;border-radius:999px;padding:4px 12px;color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);border:1px solid color-mix(in srgb,var(--c) 35%,transparent)}
+.spill.up{--c:var(--safe)}.spill.down{--c:var(--danger)}
+.stale{margin:14px 0 0;background:var(--risky-bg);color:var(--risky);border-radius:12px;padding:10px 14px;font-size:14px;font-weight:600}
+.tabbar{display:none}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (max-width:899px){
+  .view{display:none}.view.on{display:block;animation:fade .2s}
+  .tabbar{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
+  .tabbar button{background:none;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;font-size:12px;font-weight:600;color:var(--muted);border-radius:14px}
+  .tabbar button.on{color:var(--brand)}.tabbar .ic{width:24px;height:24px}
+  main.wrap{padding-bottom:96px}
+  .toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+  #wEmpty[hidden]{display:none}
+}
+@media (min-width:900px){#wEmpty{display:none}}
+.tool input[type=text],.tool input[type=url],.tool select{width:100%;display:block;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:14px;padding:12px;font:15px var(--body);margin-bottom:10px}
+.intelbar{margin:16px 0 0;padding:12px 14px;border-radius:12px;font-size:14px;line-height:1.45}
+.intelbar.v{background:var(--danger-bg);color:var(--danger);border:1px solid var(--danger)}
+.intelbar.r{background:var(--risky-bg);color:var(--risky);border:1px solid var(--risky)}
+.intelbar span{color:var(--ink)}
+.layers{display:grid;gap:12px;grid-template-columns:repeat(3,1fr)}
+@media (max-width:760px){.layers{grid-template-columns:1fr}}
+.layer{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow)}
+.layer b{font:700 19px var(--display);display:block;margin-bottom:4px}.layer p{margin:0 0 8px;color:var(--muted);font-size:15px}.layer a{color:var(--brand);font-weight:600;font-size:14px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -189,6 +223,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding:26px 0 40px;colo
 <header class="nav"><div class="wrap">
   <a class="brand" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4L54 12V30C54 44 44 54 32 60C20 54 10 44 10 30V12Z" fill="#2B46E8"/><path d="M32 4L54 12V30C54 44 44 54 32 60Z" fill="#5C74FF"/><path d="M21 32L29 40L44 23" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>PlexShield</a>
   <nav class="navlinks" aria-label="Main">
+    <a href="/intel.html">Intelligence</a>
     <a href="/docs.html">API</a>
     <a href="https://github.com/Web3Born/plexshield" target="_blank" rel="noopener">GitHub</a>
     <button class="icon-btn" id="install" hidden>Install</button>
@@ -196,8 +231,8 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding:26px 0 40px;colo
   </nav>
 </div></header>
 <main class="wrap">
-<div class="hero">
-  <span class="eyebrow"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span>Free safety checker for Solana</span>
+<div class="view on" id="v-check"><div class="hero">
+  <span class="eyebrow"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span>Blockchain security intelligence</span>
   <h1>Check before you sign.</h1>
   <p class="lede">Paste a Solana token, wallet, link or transaction. Get a clear verdict in seconds, in plain words.</p>
 
@@ -225,7 +260,14 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding:26px 0 40px;colo
 
   <section id="result" aria-live="polite"></section>
 
-  <section class="block" id="watch" hidden>
+  <section class="block" id="history" hidden>
+    <h2>Recent checks</h2>
+    <div class="hist" id="histList"></div>
+    <button class="link" id="clearHist">Clear history</button>
+  </section>
+
+  </div>
+  <div class="view" id="v-watch"><section class="block" id="watch" hidden>
     <h2>Watchlist</h2>
     <div class="wtools">
       <button type="button" class="chip" id="wRefresh">Refresh all</button>
@@ -234,10 +276,52 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding:26px 0 40px;colo
     <div id="wList"></div>
   </section>
 
-  <section class="block" id="history" hidden>
-    <h2>Recent checks</h2>
-    <div class="hist" id="histList"></div>
-    <button class="link" id="clearHist">Clear history</button>
+  <p class="empty" id="wEmpty">Your watchlist is empty. Open any result and tap <b>Watch</b> to follow it. It stays on this phone.</p></div>
+  <div class="view" id="v-more"><section class="block" id="tools">
+    <h2>Tools</h2>
+    <div class="tool">
+      <h3>Compare tokens</h3>
+      <p>Paste 2 to 4 token addresses, one per line.</p>
+      <textarea id="cmpIn" rows="3" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="Token address 1&#10;Token address 2"></textarea>
+      <button type="button" class="act pri" id="cmpGo">Compare</button>
+    </div>
+    <div class="tool">
+      <h3>Check a transaction</h3>
+      <p>Paste an unsigned transaction (base64) before you sign it.</p>
+      <textarea id="txIn" rows="3" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="Paste the transaction here"></textarea>
+      <button type="button" class="act pri" id="txGo">Check transaction</button>
+    </div>
+    <div class="tool" id="rpForm">
+      <h3>Report a scam</h3>
+      <p>Help protect others. Reports are reviewed before anything joins the threat list.</p>
+      <input id="rpValue" type="text" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="Address or link">
+      <select id="rpCat" aria-label="Type of scam">
+        <option value="phishing">Phishing site</option>
+        <option value="rug_pull">Rug pull</option>
+        <option value="drainer">Wallet drainer</option>
+        <option value="fake_airdrop">Fake airdrop</option>
+        <option value="impersonation">Impersonation</option>
+        <option value="honeypot">Honeypot (cannot sell)</option>
+        <option value="other">Other</option>
+      </select>
+      <textarea id="rpDesc" rows="3" placeholder="What happened?"></textarea>
+      <input id="rpEv" type="url" spellcheck="false" autocapitalize="off" placeholder="Evidence link (optional)">
+      <input id="rpWeb" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="button" class="act pri" id="rpGo">Send report</button>
+      <p class="fine" id="rpMsg" role="status"></p>
+    </div>
+    <div class="tool">
+      <h3>Data sources</h3>
+      <div id="status" class="statusrow"><span class="fine">Checking…</span></div>
+    </div>
+  </section>
+  <section class="block" id="layers">
+    <h2>One product, three layers</h2>
+    <div class="layers">
+      <div class="layer"><b>Scan</b><p>Check any token, wallet, link or transaction. That is this app.</p></div>
+      <div class="layer"><b>Guard</b><p>Protection before you sign. A browser extension today, mobile wallet protection next.</p><a href="https://github.com/Web3Born/plexshield/tree/main/extension" target="_blank" rel="noopener">Get the extension</a></div>
+      <div class="layer"><b>Intelligence</b><p>An open list of verified scams that feeds every check.</p><a href="/intel.html">Explore the threat list</a></div>
+    </div>
   </section>
 
   <section class="block">
@@ -271,10 +355,17 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding:26px 0 40px;colo
       <a href="https://github.com/Web3Born/plexshield" target="_blank" rel="noopener">GitHub</a>
       <a href="https://afriplexlab.xyz" target="_blank" rel="noopener">AfriPlex Blockchain Lab</a>
     </nav>
-    <p class="fine2">Built by AfriPlex Blockchain Lab, in Africa, for the Solana community. Open source (MIT). Version 0.7.</p>
+    <p class="fine2">Built by AfriPlex Blockchain Lab, in Africa, for the Solana community. Open source (MIT). Version 0.9.</p>
     <p class="fine2">PlexShield shows risk signals, not guarantees, and is not financial advice. Your recent checks stay on your phone.</p>
   </footer>
+</div>
 </main>
+<nav class="tabbar" aria-label="App sections">
+  <button type="button" data-tab="check" class="on"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span>Check</button>
+  <button type="button" data-tab="watch"><span class="ic"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span>Watchlist</button>
+  <button type="button" data-tab="more"><span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></span>More</button>
+</nav>
+
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -365,7 +456,67 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding:26px 0 40px;colo
       l.unshift({ q: r.input, l: r.verdict.level, lab: r.verdict.label });
       localStorage.setItem('ps_h', JSON.stringify(l.slice(0, 8)));
     } catch (e) {}
-    renderHist();
+    /* app tabs */
+  var TABS = ['check', 'watch', 'more'], statusAt = 0;
+  function showTab(n) {
+    if (TABS.indexOf(n) < 0) n = 'check';
+    TABS.forEach(function (v) { $('#v-' + v).classList.toggle('on', v === n); });
+    document.querySelectorAll('.tabbar button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-tab') === n); });
+    try { history.replaceState(null, '', '#' + n); } catch (e) {}
+    if (n === 'more') loadStatus();
+    window.scrollTo(0, 0);
+  }
+  document.querySelectorAll('.tabbar button').forEach(function (b) {
+    b.addEventListener('click', function () { showTab(b.getAttribute('data-tab')); });
+  });
+  function loadStatus() {
+    if (Date.now() - statusAt < 60000) return;
+    statusAt = Date.now();
+    var box = $('#status');
+    fetch('/api/status').then(function (r) { return r.json(); }).then(function (d) {
+      box.textContent = '';
+      var names = { rpc: 'Solana network', market: 'Market data', jupiter: 'Sell test' };
+      Object.keys(names).forEach(function (k) {
+        var x = d.sources && d.sources[k];
+        box.appendChild(h('span', { class: 'spill ' + (x && x.ok ? 'up' : 'down'), text: names[k] + ': ' + (x && x.ok ? 'up' : 'down') }));
+      });
+    }).catch(function () { statusAt = 0; box.textContent = ''; box.appendChild(h('span', { class: 'fine', text: 'Could not load status.' })); });
+  }
+  $('#rpGo').addEventListener('click', function () {
+    var btn = $('#rpGo'), msg = $('#rpMsg');
+    msg.textContent = '';
+    btn.disabled = true;
+    fetch('/api/report', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({
+      value: $('#rpValue').value, category: $('#rpCat').value, description: $('#rpDesc').value, evidence: $('#rpEv').value, website: $('#rpWeb').value
+    }) }).then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(d.error || 'Could not send the report.'); return d; }); })
+      .then(function (d) {
+        if (d.mode === 'link') {
+          msg.textContent = 'One more step: ';
+          msg.appendChild(h('a', { href: d.url, target: '_blank', rel: 'noopener', text: 'open the report on GitHub and tap Submit' }));
+          msg.appendChild(document.createTextNode('.'));
+        } else if (d.mode === 'duplicate') { msg.textContent = 'Thanks. This was already reported recently.'; }
+        else { msg.textContent = 'Thank you. Your report was sent for review' + (d.id ? ' (#' + d.id + ')' : '') + '.'; $('#rpDesc').value = ''; $('#rpEv').value = ''; }
+      })
+      .catch(function (e) { msg.textContent = e.message; })
+      .then(function () { btn.disabled = false; });
+  });
+  window.addEventListener('hashchange', function () { showTab((location.hash || '').replace('#', '') || 'check'); });
+  $('#cmpGo').addEventListener('click', function () {
+    var list = $('#cmpIn').value.trim().split(/[\s,]+/).filter(Boolean);
+    if (list.length < 2 || list.length > 4) { toast('Paste 2 to 4 token addresses'); return; }
+    input.value = list.join(' ');
+    input.dispatchEvent(new Event('input'));
+    run(input.value);
+  });
+  $('#txGo').addEventListener('click', function () {
+    var t = $('#txIn').value.replace(/\s+/g, '');
+    if (t.length < 100) { toast('Paste the full transaction'); return; }
+    input.value = t;
+    input.dispatchEvent(new Event('input'));
+    run(t);
+  });
+
+  renderHist();
   renderW();
   $('#wRefresh').addEventListener('click', refreshAll);
   $('#wCsv').addEventListener('click', function () {
@@ -434,6 +585,27 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding:26px 0 40px;colo
     if (!m) return null;
     return h('div', { class: 'stats' }, [stat('Liquidity', usd(m.liquidityUsd)), stat('24h volume', usd(m.volume24h)), stat('Pool age', ageOf(m.ageSeconds))]);
   }
+  function intelBar(r) {
+    var i = r.intel;
+    if (!i) return null;
+    var v = i.status === 'verified';
+    return h('div', { class: 'intelbar ' + (v ? 'v' : 'r'), role: 'alert' }, [
+      h('b', { text: (v ? 'Verified scam' : 'Reported as a possible scam') + ' \u00B7 ' + i.label }),
+      h('span', { text: ' Reported ' + i.reports + ' time' + (i.reports > 1 ? 's' : '') + (i.verifiedAt ? ' \u00B7 verified ' + i.verifiedAt : ' \u00B7 not verified yet') + '. ' + (i.note || '') })
+    ]);
+  }
+  function openReport(value) {
+    $('#rpValue').value = value;
+    showTab('more');
+    setTimeout(function () { $('#rpForm').scrollIntoView({ behavior: 'smooth', block: 'start' }); $('#rpDesc').focus(); }, 80);
+  }
+  function staleBanner(r) {
+    return r.stale ? h('div', { class: 'stale', role: 'status', text: 'Live data is slow right now. Showing a saved result from ' + Math.max(1, Math.round((r.staleSeconds || 60) / 60)) + ' min ago.' }) : null;
+  }
+  function coverage(r) {
+    var src = r.meta && r.meta.sources;
+    return src && src.length ? h('p', { class: 'fine', text: 'Based on: ' + src.join(' \u00B7 ') + '. More sources means a more reliable verdict.' }) : null;
+  }
   function reportUrl(r) {
     var body = 'Address or link: ' + r.input + '\nPlexShield verdict: ' + r.verdict.label + '\n\nWhy this is a scam (what happened, links, screenshots):\n';
     return 'https://github.com/Web3Born/plexshield/issues/new?title=' + encodeURIComponent('Scam report: ' + short(r.input)) + '&body=' + encodeURIComponent(body);
@@ -497,6 +669,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding:26px 0 40px;colo
     var l = loadW(), box = $('#watch'), list = $('#wList');
     list.textContent = '';
     box.hidden = !l.length;
+    $('#wEmpty').hidden = l.length > 0;
     l.forEach(function (x, i) {
       var sub = h('div', { class: 'sub' }, [short(x.q) + ' \u00B7 ' + x.lab]);
       if (x.chg) sub.appendChild(h('span', { class: 'chg', text: 'Was ' + x.chg }));
@@ -592,7 +765,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding:26px 0 40px;colo
       if (navigator.clipboard) navigator.clipboard.writeText(reportText(r)).then(function () { toast('Report copied'); }, function () { toast('Could not copy'); });
     } }, [ico('copy'), 'Copy report']));
     acts.push(h('button', { class: 'act', type: 'button', onclick: function () { download('plexshield-' + r.type + '.json', JSON.stringify(r, null, 2), 'application/json'); } }, [ico('down'), 'JSON']));
-    if (!isTxResult) acts.push(h('a', { class: 'act', href: reportUrl(r), target: '_blank', rel: 'noopener' }, [ico('flag'), 'Report scam']));
+    if (!isTxResult) acts.push(h('button', { class: 'act', type: 'button', onclick: function () { openReport(r.input); } }, [ico('flag'), 'Report scam']));
     var flags = r.findings.filter(function (x) { return x.level === 'bad' || x.level === 'warn'; });
     var goods = r.findings.filter(function (x) { return x.level === 'ok'; });
     var infos = r.findings.filter(function (x) { return x.level === 'info'; });
@@ -603,6 +776,9 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding:26px 0 40px;colo
       h('div', { class: 'body' }, [
         h('div', { class: 'what' }, [h('div', { class: 'kindline', text: r.title }), h('div', { class: 'addr', text: r.input }), h('div', { class: 'actions' }, acts)]),
         h('p', { class: 'summary', text: r.summary }),
+        intelBar(r),
+        staleBanner(r),
+        coverage(r),
         statsRow(r),
         catsRow(r),
         group('Red flags', flags, true), group('Good signs', goods, false), group('Good to know', infos, false)
@@ -635,6 +811,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding:26px 0 40px;colo
   function run(q) {
     q = (q || '').trim();
     if (!q) { fail('Paste a token address, wallet address or link first.'); return; }
+    showTab('check');
     var cmp = compareList(q);
     if (cmp) return runCompare(cmp);
     go.disabled = true; go.textContent = 'Checking'; form.classList.add('scanning');
@@ -674,7 +851,10 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding:26px 0 40px;colo
   if ('serviceWorker' in navigator) { window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); }); }
 
   renderHist();
-  var preset = new URLSearchParams(location.search).get('q');
+  showTab((location.hash || '').replace('#', '') || 'check');
+  var params = new URLSearchParams(location.search);
+  var preset = params.get('q') || params.get('url') || '';
+  if (!preset && params.get('text')) { var m = params.get('text').match(/https?:\/\/\S+/); preset = m ? m[0] : params.get('text').trim(); }
   if (preset) { input.value = preset; input.dispatchEvent(new Event('input')); run(preset); }
 })();
 </script>

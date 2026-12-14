@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PlexShield Intelligence: open threat list</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An open, evidence-based list of scam wallets, tokens and websites on Solana. It feeds every PlexShield check.">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#F3F5F8;--surface:#fff;--ink:#0B1626;--muted:#566678;--line:#DCE3EA;--brand:#3350FF;--safe:#0B8A5F;--danger:#C2321F;--danger-bg:#FCE4E0;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#070F1A;--surface:#0F1B2B;--ink:#E9F0F7;--muted:#93A7BC;--line:#1E3248;--brand:#7C8DFF;--safe:#3DD6A0;--danger:#FF7A6B;--danger-bg:#3A1612}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,'Segoe UI',sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}a{color:var(--brand)}
+h1{font-size:clamp(32px,7vw,48px);letter-spacing:-.035em;line-height:1.05;margin:10px 0}h2{font-size:22px;margin:40px 0 10px;letter-spacing:-.02em}
+.muted{color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px}.stat b{display:block;font-size:28px;letter-spacing:-.02em}.stat span{font-size:13px;color:var(--muted)}
+.box{display:flex;gap:8px;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:8px}
+.box input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:16px inherit;padding:10px;outline:none}
+.btn{background:var(--brand);color:#fff;border:0;border-radius:12px;padding:0 18px;min-height:46px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.out{margin-top:12px;border-radius:14px;padding:14px;background:var(--surface);border:1px solid var(--line)}
+.out.bad{background:var(--danger-bg);border-color:var(--danger);color:var(--danger)}.out.bad span{color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:14px;display:block;overflow-x:auto}th,td{text-align:left;padding:9px 12px 9px 0;border-top:1px solid var(--line);white-space:nowrap}th{font-size:12px;color:var(--muted)}
+td.m{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+ol{padding-left:20px}li{margin:8px 0}pre{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+</style>
+</head>
+<body>
+<main>
+<p><a href="/">&larr; PlexShield</a></p>
+<h1>PlexShield Intelligence</h1>
+<p class="muted">An open, evidence-based list of scam wallets, tokens and websites on Solana. Every entry has evidence, and the list feeds every PlexShield check.</p>
+
+<div class="stats">
+  <div class="stat"><b id="sv">&ndash;</b><span>Verified threats</span></div>
+  <div class="stat"><b id="sr">&ndash;</b><span>Reported, under review</span></div>
+  <div class="stat"><b id="su">&ndash;</b><span>Last updated</span></div>
+</div>
+
+<h2>Look something up</h2>
+<form class="box" id="f"><input id="q" placeholder="Wallet, token address or website" spellcheck="false" autocapitalize="off"><button class="btn" type="submit">Look up</button></form>
+<div id="out" aria-live="polite"></div>
+
+<h2>Latest verified threats</h2>
+<div id="feed"><p class="muted">Loading&hellip;</p></div>
+
+<h2>How an entry gets verified</h2>
+<ol>
+  <li><b>Report.</b> Anyone can report a scam from the app, with a description and an evidence link.</li>
+  <li><b>Review.</b> A person checks the evidence. Reports stay public as GitHub issues.</li>
+  <li><b>Verify.</b> Entries with solid evidence are added to the list. Every change is a public commit.</li>
+  <li><b>Dispute.</b> If you think a label is wrong, tell us with evidence and we will correct it.</li>
+</ol>
+<div class="row">
+  <a class="btn" href="/#more">Report a scam</a>
+  <a href="https://github.com/Web3Born/plexshield/issues/new?template=dispute.md" target="_blank" rel="noopener">Dispute a label</a>
+  <a href="https://github.com/Web3Born/plexshield/blob/main/INTEL_POLICY.md" target="_blank" rel="noopener">Read the policy</a>
+</div>
+
+<h2>For developers</h2>
+<p class="muted">Wallets and apps can sync the verified list for free.</p>
+<pre>GET /api/intel?feed=1      // verified entries
+GET /api/intel?q=&lt;value&gt;    // is this address or site listed?</pre>
+<p class="muted">A missing entry does not mean something is safe. PlexShield shows risk signals, not guarantees.</p>
+</main>
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  function el(t, c, x) { var n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; return n; }
+  fetch('/api/intel').then(function (r) { return r.json(); }).then(function (d) {
+    $('#sv').textContent = d.verified; $('#sr').textContent = d.reported; $('#su').textContent = d.updated || 'n/a';
+  }).catch(function () {});
+  fetch('/api/intel?feed=1').then(function (r) { return r.json(); }).then(function (d) {
+    var box = $('#feed'); box.textContent = '';
+    if (!d.entries.length) { box.appendChild(el('p', 'muted', 'No verified threats yet. Reports are being reviewed.')); return; }
+    var t = el('table'), head = el('tr');
+    ['Type', 'Value', 'Category', 'Reports', 'Verified'].forEach(function (h) { head.appendChild(el('th', '', h)); });
+    t.appendChild(head);
+    d.entries.slice().reverse().slice(0, 30).forEach(function (e) {
+      var tr = el('tr');
+      [e.type, e.value, (e.category || '').replace('_', ' '), String(e.reports), e.verifiedAt || ''].forEach(function (v, i) { tr.appendChild(el('td', i === 1 ? 'm' : '', v)); });
+      t.appendChild(tr);
+    });
+    box.appendChild(t);
+  }).catch(function () { $('#feed').textContent = 'Could not load the list.'; });
+  $('#f').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var q = $('#q').value.trim(), out = $('#out');
+    out.textContent = '';
+    if (!q) return;
+    fetch('/api/intel?q=' + encodeURIComponent(q)).then(function (r) { return r.json(); }).then(function (d) {
+      var box = el('div', 'out' + (d.listed && d.intel.status === 'verified' ? ' bad' : ''));
+      if (d.listed) {
+        box.appendChild(el('b', '', (d.intel.status === 'verified' ? 'Verified scam' : 'Reported, not verified') + ' \u00B7 ' + d.intel.label));
+        box.appendChild(el('span', '', ' Reported ' + d.intel.reports + ' time(s). ' + (d.intel.note || '')));
+      } else {
+        box.appendChild(document.createTextNode('Not on the list. That does not mean it is safe. '));
+        var a = el('a', '', 'Run a full check'); a.href = '/?q=' + encodeURIComponent(q); box.appendChild(a);
+      }
+      out.appendChild(box);
+    }).catch(function () { out.appendChild(el('div', 'out', 'Could not look that up right now.')); });
+  });
+})();
+</script>
+</body>
+</html>

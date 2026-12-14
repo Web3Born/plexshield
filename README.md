@@ -57,6 +57,25 @@ sh scripts/push.sh plexshield # creates the repo (public) and pushes
 3. Tap **Deploy**. Every `git push` redeploys automatically.
 4. Add your domain (for example `shield.afriplexlab.xyz`) under Project > Settings > Domains.
 
+## What is new in v0.9: PlexShield Intelligence
+
+PlexShield is now three layers: **Scan** (this app and API), **Guard** (the browser extension) and **Intelligence** (new).
+
+- **Threat list** (`data/threats.json`): verified and reported scam wallets, tokens and domains. It feeds token, wallet, link and transaction checks. A verified entry is a hard stop; a reported one is a warning.
+- **In-app reporting** with evidence links. Reports become public GitHub issues labelled `pending-review`. Set `GITHUB_TOKEN` (fine-grained token, Issues: write on this repo only) in Vercel to create issues automatically. Without it the app opens a prefilled GitHub page.
+- **Curation tool:** `node scripts/add-threat.js wallet <address> drainer --evidence <link> --note "what happened"`. Verified entries require evidence.
+- **Creator checks for tokens:** who created it, how old that wallet is, and how much of the supply the creator still holds.
+- **Intelligence page** (`/intel.html`), a public lookup, and the free feed API: `GET /api/intel?feed=1`.
+- `INTEL_POLICY.md`: evidence rules, review, disputes.
+
+## What is new in v0.8: real app + more accurate + more reliable
+
+- **App-style interface:** bottom tab bar (Check, Watchlist, More), tools for comparing tokens and checking transactions, share-to-check from other apps, home-screen shortcuts. See `MOBILE_APP.md` to package it as an Android app.
+- **Sell test:** asks Jupiter whether the token can actually be sold for SOL. No route is a strong warning.
+- **Second opinion from RugCheck** with attribution, and a "Based on" line that shows which sources a verdict used.
+- **Reliability:** RPC fallbacks (`SOLANA_RPC_FALLBACKS`), caching, shared requests, a circuit breaker for failing sources, and stale-if-error: if live data is slow, you get a recent saved result with a notice instead of an error.
+- **`/api/status`** and a Data sources panel in the app.
+
 ## What is new in v0.7: design refresh
 
 - Sticky navigation, cleaner hero with a faded grid, a command-bar style search box and trust line.
