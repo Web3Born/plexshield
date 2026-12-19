@@ -57,6 +57,11 @@ sh scripts/push.sh plexshield # creates the repo (public) and pushes
 3. Tap **Deploy**. Every `git push` redeploys automatically.
 4. Add your domain (for example `shield.afriplexlab.xyz`) under Project > Settings > Domains.
 
+## What is new in v0.10.1: AI-search and professional SEO
+
+- 11 guides, a glossary, a methodology page, an About page and a changelog, all with structured data.
+- `llms.txt`, `llms-full.txt`, AI-crawler-friendly `robots.txt`, Dataset schema for the threat list, security headers, IndexNow.
+
 ## What is new in v0.10: search visibility
 
 - SEO foundation: titles, descriptions, canonical URLs, social cards, structured data, sitemap and robots.txt.

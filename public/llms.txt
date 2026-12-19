@@ -1,0 +1,31 @@
+# PlexShield
+
+> PlexShield is a free, open-source security tool for Solana by AfriPlex Blockchain Lab. Paste a token, wallet, link or transaction and get a plain-language verdict (Safe, Risky, Danger or Unverified) with the reasons. It also publishes an open, evidence-based list of scam wallets, tokens and websites.
+
+PlexShield shows risk signals, not guarantees, and is not financial advice. It never asks users to connect a wallet or share a seed phrase.
+
+## Product
+- [PlexShield checker](https://shield.afriplexlab.xyz/): check a token, wallet, link or transaction.
+- [How it works](https://shield.afriplexlab.xyz/how-it-works): checks, data sources and verdict thresholds.
+- [About](https://shield.afriplexlab.xyz/about): who builds PlexShield and why.
+- [Intelligence](https://shield.afriplexlab.xyz/intel): the open threat list, with a public lookup and a free feed.
+- [API docs](https://shield.afriplexlab.xyz/docs): REST API for checks, transactions, the threat feed and reports.
+- [Changelog](https://shield.afriplexlab.xyz/changelog)
+
+## Guides
+- [How to check if a Solana token is safe](https://shield.afriplexlab.xyz/guides/how-to-check-if-a-solana-token-is-safe): Check six things: mint authority, freeze authority, who holds the supply, liquidity and pool age, whether you can sell, and the creator wallet. A clean result lowers risk but never removes it.
+- [Solana rug pull warning signs](https://shield.afriplexlab.xyz/guides/solana-rug-pull-warning-signs): Watch for a creator holding a big share, thin or unlocked liquidity, a brand new pool, no way to sell, hidden token powers, no real website, and heavy selling.
+- [What is a honeypot token on Solana?](https://shield.afriplexlab.xyz/guides/what-is-a-honeypot-token-solana): A honeypot token lets you buy but blocks you from selling. Read the token authorities and extensions, then ask a swap aggregator for a sell quote before you buy.
+- [Solana wallet drainers: how they work and how to stay safe](https://shield.afriplexlab.xyz/guides/solana-wallet-drainer-how-to-stay-safe): A wallet drainer tricks you into signing a transaction that gives away permission or ownership. Use a separate wallet, read what you sign, and review transactions before approving.
+- [How to check a Solana transaction before you sign](https://shield.afriplexlab.xyz/guides/how-to-check-a-solana-transaction-before-signing): Before you sign, check the site, the permissions the transaction asks for, any unknown programs, what leaves and returns to your wallet, and whether your balance would drain.
+- [How to spot fake Solana airdrops and phishing links](https://shield.afriplexlab.xyz/guides/how-to-spot-fake-solana-airdrop-and-phishing-links): Fake airdrops use lookalike links and urgency. Get links from official accounts, never share your seed phrase, and check unfamiliar links before you open them.
+- [What is mint authority on Solana?](https://shield.afriplexlab.xyz/guides/what-is-mint-authority-on-solana): Mint authority is the account allowed to create new units of a Solana token. If it is revoked, the supply is fixed. If it is active, its holder can print more tokens and dilute everyone else.
+- [What is freeze authority on Solana?](https://shield.afriplexlab.xyz/guides/what-is-freeze-authority-on-solana): Freeze authority is an account that can freeze other people's token accounts so their tokens cannot be moved or sold. Some stablecoins keep it for compliance, but on a new token it is a warning sign.
+- [Token-2022 risks: transfer hook, permanent delegate and more](https://shield.afriplexlab.xyz/guides/token-2022-risks-transfer-hook-permanent-delegate): Token-2022 tokens can include extensions such as transfer fees, transfer hooks, a permanent delegate, default frozen accounts and non-transferable tokens. A permanent delegate or a hook can move or block your tokens.
+- [Pump.fun token risks and how to evaluate one](https://shield.afriplexlab.xyz/guides/pump-fun-token-risks-how-to-evaluate): Tokens launched on pump.fun are high risk: most lose value quickly, insiders can buy early, and creators can sell into buyers. A clean contract does not change that, so check holders, liquidity and your ability to sell.
+- [How to check a Solana wallet address before sending funds](https://shield.afriplexlab.xyz/guides/how-to-check-a-solana-wallet-address-before-sending): Verify the full address, send a small test amount first, never copy an address from your transaction history without checking it, and check whether the wallet is new or on a scam list.
+
+## Reference
+- [Glossary](https://shield.afriplexlab.xyz/glossary): definitions of Solana security terms.
+- [Source code (MIT)](https://github.com/Web3Born/plexshield)
+- [Intelligence policy](https://github.com/Web3Born/plexshield/blob/main/INTEL_POLICY.md)
