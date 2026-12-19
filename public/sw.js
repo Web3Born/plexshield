@@ -1,5 +1,5 @@
 // Minimal service worker: keeps the app shell available offline. API calls always go to the network.
-const CACHE = 'plexshield-v12';
+const CACHE = 'plexshield-v13';
 const SHELL = ['/', '/icon.svg', '/manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {

@@ -2,12 +2,21 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>PlexShield: Check before you sign</title>
+<title>Solana Token, Wallet & Link Checker: Check Before You Sign | PlexShield</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Free, open-source safety checker for Solana tokens, wallets and links. By AfriPlex Lab.">
+<meta name="description" content="Free Solana scam checker. Paste a token, wallet, link or transaction and get a plain-language Safe, Risky or Danger verdict with reasons. Open source.">
 <meta name="theme-color" content="#0E1B2B">
-<meta property="og:title" content="PlexShield: Check before you sign">
-<meta property="og:description" content="Paste a Solana token, wallet or link and get a plain-language safety verdict.">
+<link rel="canonical" href="https://shield.afriplexlab.xyz/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website"><meta property="og:site_name" content="PlexShield">
+<meta property="og:title" content="Solana Token, Wallet & Link Checker: Check Before You Sign | PlexShield">
+<meta property="og:description" content="Free Solana scam checker. Paste a token, wallet, link or transaction and get a plain-language Safe, Risky or Danger verdict with reasons. Open source.">
+<meta property="og:url" content="https://shield.afriplexlab.xyz/"><meta property="og:image" content="https://shield.afriplexlab.xyz/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Solana Token, Wallet & Link Checker: Check Before You Sign | PlexShield"><meta name="twitter:description" content="Free Solana scam checker. Paste a token, wallet, link or transaction and get a plain-language Safe, Risky or Danger verdict with reasons. Open source."><meta name="twitter:image" content="https://shield.afriplexlab.xyz/og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "PlexShield", "url": "https://shield.afriplexlab.xyz/", "description": "Free Solana scam checker. Paste a token, wallet, link or transaction and get a plain-language Safe, Risky or Danger verdict with reasons. Open source.", "applicationCategory": "SecurityApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "AfriPlex Blockchain Lab", "url": "https://afriplexlab.xyz"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "AfriPlex Blockchain Lab", "url": "https://afriplexlab.xyz", "logo": "https://shield.afriplexlab.xyz/icon-512.png", "sameAs": ["https://github.com/Web3Born/plexshield"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this Solana token safe?", "acceptedAnswer": {"@type": "Answer", "text": "Paste the token address into PlexShield. It checks mint and freeze authority, holders, liquidity, pool age, whether the token can be sold, the creator wallet and open scam lists, then gives a Safe, Risky, Danger or Unverified verdict with reasons. No check can guarantee safety."}}, {"@type": "Question", "name": "How do I check if a Solana token is a rug pull?", "acceptedAnswer": {"@type": "Answer", "text": "Look for a creator holding a large share, thin or unlocked liquidity, a brand new pool, no way to sell, and hidden powers such as active mint or freeze authority. PlexShield runs these checks automatically."}}, {"@type": "Question", "name": "Can I check a Solana wallet address?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Paste a wallet address to see its age, activity and holdings, and whether it appears on the PlexShield threat list."}}, {"@type": "Question", "name": "How do I check a link or airdrop site before connecting my wallet?", "acceptedAnswer": {"@type": "Answer", "text": "Paste the link. PlexShield checks for lookalike and decoy domains, scam wording and known scam sites before you connect anything."}}, {"@type": "Question", "name": "Can I check a transaction before signing it?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Paste an unsigned transaction (base64) to see unlimited approvals, ownership changes, unknown programs and balance changes, or install the Guard browser extension."}}, {"@type": "Question", "name": "Is PlexShield free and open source?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is free, requires no sign-in and never asks to connect your wallet. The code is open source under the MIT licence."}}]}</script>
+
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -221,6 +230,10 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding:26px 0 40px;colo
 .teaser>.ic{width:40px;height:40px;border-radius:12px;background:color-mix(in srgb,var(--danger) 14%,transparent);color:var(--danger);padding:9px}
 .teaser .tt{display:flex;flex-direction:column;min-width:0;flex:1}.teaser .tt b{font:700 17px var(--display)}.teaser .tt span{color:var(--muted);font-size:14px}
 .teaser .go{font-size:26px;color:var(--muted)}
+details.faq{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:0 16px;margin:8px 0}
+details.faq summary{cursor:pointer;font-weight:700;min-height:50px;display:flex;align-items:center}
+details.faq p{margin:0 0 14px;color:var(--muted)}
+.seo p{color:var(--muted);max-width:68ch}.guidelinks a{color:var(--brand);font-weight:600}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -228,8 +241,9 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding:26px 0 40px;colo
 <header class="nav"><div class="wrap">
   <a class="brand" href="/"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4L54 12V30C54 44 44 54 32 60C20 54 10 44 10 30V12Z" fill="#2B46E8"/><path d="M32 4L54 12V30C54 44 44 54 32 60Z" fill="#5C74FF"/><path d="M21 32L29 40L44 23" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>PlexShield</a>
   <nav class="navlinks" aria-label="Main">
-    <a href="/intel.html">Intelligence</a>
-    <a href="/docs.html">API</a>
+    <a href="/guides">Guides</a>
+    <a href="/intel">Intelligence</a>
+    <a href="/docs">API</a>
     <a href="https://github.com/Web3Born/plexshield" target="_blank" rel="noopener">GitHub</a>
     <button class="icon-btn" id="install" hidden>Install</button>
     <button class="icon-btn" id="theme" aria-label="Switch light or dark theme"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span></button>
@@ -265,7 +279,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding:26px 0 40px;colo
 
   <section id="result" aria-live="polite"></section>
 
-  <a class="teaser" id="intelTeaser" href="/intel.html">
+  <a class="teaser" id="intelTeaser" href="/intel">
     <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/><path d="M12 9v4m0 3v.01"/></svg></span>
     <span class="tt"><b id="itTitle">PlexShield Intelligence</b><span id="itSub">An open list of verified scams that feeds every check.</span></span>
     <span class="go" aria-hidden="true">&rsaquo;</span>
@@ -277,7 +291,15 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding:26px 0 40px;colo
     <button class="link" id="clearHist">Clear history</button>
   </section>
 
-  </div>
+    <section class="block seo" id="about">
+    <h2>Solana token, wallet and link checker</h2>
+    <p>PlexShield is a free safety checker for Solana. Paste a token address, wallet address, link or transaction and get a plain-language verdict before you buy, connect or sign. It checks mint and freeze authority, holders, liquidity, pool age, a live sell test, the creator wallet, lookalike domains and an open, evidence-based threat list.</p>
+    <p class="guidelinks">Learn more: <a href="/guides/how-to-check-if-a-solana-token-is-safe">check if a token is safe</a> &middot; <a href="/guides/solana-rug-pull-warning-signs">rug pull warning signs</a> &middot; <a href="/guides/what-is-a-honeypot-token-solana">honeypot tokens</a> &middot; <a href="/guides/solana-wallet-drainer-how-to-stay-safe">wallet drainers</a> &middot; <a href="/guides">all guides</a></p>
+    <h2>Frequently asked questions</h2>
+    <details class="faq"><summary>Is this Solana token safe?</summary><p>Paste the token address into PlexShield. It checks mint and freeze authority, holders, liquidity, pool age, whether the token can be sold, the creator wallet and open scam lists, then gives a Safe, Risky, Danger or Unverified verdict with reasons. No check can guarantee safety.</p></details><details class="faq"><summary>How do I check if a Solana token is a rug pull?</summary><p>Look for a creator holding a large share, thin or unlocked liquidity, a brand new pool, no way to sell, and hidden powers such as active mint or freeze authority. PlexShield runs these checks automatically.</p></details><details class="faq"><summary>Can I check a Solana wallet address?</summary><p>Yes. Paste a wallet address to see its age, activity and holdings, and whether it appears on the PlexShield threat list.</p></details><details class="faq"><summary>How do I check a link or airdrop site before connecting my wallet?</summary><p>Paste the link. PlexShield checks for lookalike and decoy domains, scam wording and known scam sites before you connect anything.</p></details><details class="faq"><summary>Can I check a transaction before signing it?</summary><p>Yes. Paste an unsigned transaction (base64) to see unlimited approvals, ownership changes, unknown programs and balance changes, or install the Guard browser extension.</p></details><details class="faq"><summary>Is PlexShield free and open source?</summary><p>Yes. It is free, requires no sign-in and never asks to connect your wallet. The code is open source under the MIT licence.</p></details>
+  </section>
+
+</div>
   <div class="view" id="v-watch"><section class="block" id="watch" hidden>
     <h2>Watchlist</h2>
     <div class="wtools">
@@ -331,7 +353,7 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding:26px 0 40px;colo
     <div class="layers">
       <div class="layer"><b>Scan</b><p>Check any token, wallet, link or transaction. That is this app.</p></div>
       <div class="layer"><b>Guard</b><p>Protection before you sign. A browser extension today, mobile wallet protection next.</p><a href="https://github.com/Web3Born/plexshield/tree/main/extension" target="_blank" rel="noopener">Get the extension</a></div>
-      <div class="layer"><b>Intelligence</b><p>An open list of verified scams that feeds every check.</p><a href="/intel.html">Explore the threat list</a></div>
+      <div class="layer"><b>Intelligence</b><p>An open list of verified scams that feeds every check.</p><a href="/intel">Explore the threat list</a></div>
     </div>
   </section>
 
@@ -362,13 +384,14 @@ footer{margin-top:52px;border-top:1px solid var(--line);padding:26px 0 40px;colo
     <p class="ftag">Check before you sign.</p>
     <nav class="flinks" aria-label="Footer links">
       <a class="pri" href="https://github.com/Web3Born/plexshield/issues/new" target="_blank" rel="noopener">Report a scam</a>
-      <a href="/docs.html">API docs</a>
-      <a href="/privacy.html">Privacy</a>
-      <a href="/terms.html">Terms</a>
+      <a href="/guides">Guides</a>
+      <a href="/docs">API docs</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
       <a href="https://github.com/Web3Born/plexshield" target="_blank" rel="noopener">GitHub</a>
       <a href="https://afriplexlab.xyz" target="_blank" rel="noopener">AfriPlex Blockchain Lab</a>
     </nav>
-    <p class="fine2">Built by AfriPlex Blockchain Lab, in Africa, for the Solana community. Open source (MIT). Version 0.9.3.</p>
+    <p class="fine2">Built by AfriPlex Blockchain Lab, in Africa, for the Solana community. Open source (MIT). Version 0.10.0.</p>
     <p class="fine2">PlexShield shows risk signals, not guarantees, and is not financial advice. Your recent checks stay on your phone.</p>
   </footer>
 </div>

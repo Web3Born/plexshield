@@ -57,6 +57,12 @@ sh scripts/push.sh plexshield # creates the repo (public) and pushes
 3. Tap **Deploy**. Every `git push` redeploys automatically.
 4. Add your domain (for example `shield.afriplexlab.xyz`) under Project > Settings > Domains.
 
+## What is new in v0.10: search visibility
+
+- SEO foundation: titles, descriptions, canonical URLs, social cards, structured data, sitemap and robots.txt.
+- Six plain-language guides under `/guides` aimed at what people search for, each linking to the checker.
+- Visible FAQ on the home page. See `SEO.md` for the checklist (Search Console, backlinks).
+
 ## What is new in v0.9: PlexShield Intelligence
 
 PlexShield is now three layers: **Scan** (this app and API), **Guard** (the browser extension) and **Intelligence** (new).
